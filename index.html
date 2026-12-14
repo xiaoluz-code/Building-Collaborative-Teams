@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Building Collaborative Teams | Leader Assessment</title>
+<meta name="claude:search" content="A short self-assessment for team leaders on everyday collaborative and inclusive behaviors, in English, Korean and Japanese. Leaders rate how often they do 24 behaviors across Respect, Curiosity, Empowerment and Growth. It ends with a colorful score ring, a report on what their team may be experiencing, next-week actions and a PDF download.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard-jp/1.3.9/variable/pretendardvariable-jp-dynamic-subset.min.css">
+<style>
+/* Brand and move colors */
+:root{
+  --paper:#F2F4F8; --surface:#FFFFFF; --ink:#0F1E3D; --muted:#5A6782; --line:#DCE2EC; --track:#E6EAF2;
+  --brand:#346AFF; --brand-ink:#FFFFFF; --brand-soft:#E9EFFF;
+  --m-r:#346AFF; --m-c:#D93A40; --m-e:#17894B; --m-g:#E08A00;
+  --s-r:#E9EFFF; --s-c:#FDECEC; --s-e:#E5F4EB; --s-g:#FFF2DC; --t-r:#2453D6; --t-c:#B4272D; --t-e:#13703D; --t-g:#8F5300;
+  --gap:#D9363E; --gap-soft:#FCEBEC; --warn:#E5850B;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1424; --surface:#141C2F; --ink:#E8ECF5; --muted:#9AA6BF; --line:#26314A; --track:#222C42;
+    --brand:#7C9DFF; --brand-ink:#0D1424; --brand-soft:#1C2848;
+    --m-r:#7C9DFF; --m-c:#FF7A7E; --m-e:#4CD38A; --m-g:#F7B84B;
+    --s-r:#1C2848; --s-c:#3A1E24; --s-e:#16301F; --s-g:#3A2B12; --t-r:#9DB6FF; --t-c:#FF9A9D; --t-e:#6FDDA2; --t-g:#F7C26B;
+    --gap:#F08A8F; --gap-soft:#3A1E24; --warn:#F3A945;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1424; --surface:#141C2F; --ink:#E8ECF5; --muted:#9AA6BF; --line:#26314A; --track:#222C42;
+  --brand:#7C9DFF; --brand-ink:#0D1424; --brand-soft:#1C2848;
+  --m-r:#7C9DFF; --m-c:#FF7A7E; --m-e:#4CD38A; --m-g:#F7B84B;
+    --s-r:#1C2848; --s-c:#3A1E24; --s-e:#16301F; --s-g:#3A2B12; --t-r:#9DB6FF; --t-c:#FF9A9D; --t-e:#6FDDA2; --t-g:#F7C26B;
+  --gap:#F08A8F; --gap-soft:#3A1E24; --warn:#F3A945;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{display:flex;align-items:baseline;gap:10px;min-width:0}
+.wm b{font-size:21px;font-weight:800;color:var(--brand);letter-spacing:-.03em}
+.wm span{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 0 auto}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(15,30,61,.12)}
+/* path stepper */
+.path{max-width:760px;margin:0 auto;padding:10px 20px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.path[hidden]{display:none}
+.path .st{font-size:12.5px;color:var(--muted);font-weight:500}
+.path .st.on{color:var(--ink);font-weight:700}
+.path .rail{height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-bottom:5px}
+.path .rail i{display:block;height:100%;width:0;border-radius:3px;transition:width .35s ease}
+
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+.col{max-width:640px}
+h1{font-size:clamp(34px,6.2vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:0 0 18px}
+h2{font-size:clamp(24px,4vw,31px);line-height:1.25;letter-spacing:-.025em;font-weight:800;margin:0 0 12px}
+h3{font-size:19px;letter-spacing:-.01em;font-weight:800;margin:0}
+p{margin:0 0 14px;max-width:62ch}
+.muted{color:var(--muted)} .small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:14px 24px;font-weight:700;font-size:16px;cursor:pointer}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--muted)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 240px;gap:40px;align-items:start}
+@media (max-width:700px){.intro{grid-template-columns:1fr}.intro .ringbox{order:-1;max-width:220px}}
+.legend{list-style:none;padding:0;margin:18px 0 0}
+.legend li{display:grid;grid-template-columns:12px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.legend li:last-child{border-bottom:1px solid var(--line)}
+.legend .dot{width:10px;height:10px;border-radius:50%;transform:translateY(1px)}
+.legend b{font-weight:700;margin-right:6px}
+.legend span{color:var(--muted);font-size:14.5px}
+.rules{margin:26px 0 0;padding:18px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.rules p{margin:0 0 10px}.rules p:last-child{margin:0}
+
+/* question screens */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;min-height:52px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip em{font-style:normal;font-weight:500;color:var(--muted)}
+.prompt{font-size:clamp(21px,3.4vw,26px);line-height:1.4;letter-spacing:-.02em;font-weight:800;margin:0 0 24px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;line-height:1.5;cursor:pointer;transition:border-color .12s ease}
+.opt:hover{border-color:var(--mc,var(--brand))}
+.opt kbd{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);font:700 13px/1 "Pretendard Variable",sans-serif;color:var(--muted);background:var(--paper)}
+.opt[aria-pressed="true"]{border-color:var(--mc,var(--brand));background:color-mix(in srgb,var(--mc,var(--brand)) 9%,var(--surface))}
+.opt[aria-pressed="true"] kbd{background:var(--mc,var(--brand));border-color:var(--mc,var(--brand));color:#fff}
+.timer{position:relative;width:52px;height:52px;flex:0 0 auto}
+.timer svg{display:block;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low b{color:var(--gap)}
+
+/* grid screens */
+.gq{padding:16px 0;border-top:1px solid var(--line)}
+.gq:last-of-type{border-bottom:1px solid var(--line)}
+.gq .q{font-weight:500;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-width:88px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 8px;font-size:14px;cursor:pointer;line-height:1.3}
+.seg button[aria-pressed="true"]{border-color:var(--mc,var(--brand));background:color-mix(in srgb,var(--mc,var(--brand)) 10%,var(--surface));font-weight:700}
+.sep{margin:26px 0 4px;font-weight:700}
+
+/* section intro */
+.sec-num{font-size:15px;font-weight:700;color:var(--mc);margin-bottom:6px}
+.sec-title{font-size:clamp(40px,8vw,64px);line-height:1.05;letter-spacing:-.04em;font-weight:800;margin:0 0 10px;color:var(--mc)}
+.sec-def{font-size:20px;font-weight:700;margin:0 0 16px;letter-spacing:-.01em}
+
+/* report */
+.hero{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;margin:8px 0 10px}
+@media (max-width:640px){.hero{grid-template-columns:1fr;gap:16px}.hero .ringbox{max-width:200px}}
+.ringbox{position:relative}
+.ringbox svg{display:block;width:100%;height:auto}
+.ringbox .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ringbox .center b{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ringbox .center small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.verdict{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.arc{transition:stroke-dasharray 1s ease}
+.note{margin:22px 0 0;padding:14px 16px;border-radius:12px;background:var(--gap-soft)}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.cmp{width:100%;border-collapse:collapse;margin:14px 0 12px;font-size:15px}
+.cmp th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:0 10px 8px 0;border-bottom:1px solid var(--line)}
+.cmp td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.cmp .gap{color:var(--gap);font-weight:700}
+.mv{padding:26px 0 22px;border-top:3px solid var(--mc)}
+.mv+.mv{margin-top:14px}
+.mv-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.mv-head h3{color:var(--mc);font-size:24px;letter-spacing:-.025em}
+.mv-score{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mv-score small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
+.mv-bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin:4px 0 14px}
+.mv-bar i{display:block;height:100%;background:var(--mc);border-radius:4px}
+.mv-bar.over i{background:repeating-linear-gradient(45deg,var(--mc) 0 6px,transparent 6px 10px)}
+.mv-why{color:var(--muted);font-size:15px}
+.mv h4{font-size:15px;font-weight:800;margin:18px 0 8px}
+.done{list-style:none;padding:0;margin:0}
+.done li{position:relative;padding:0 0 6px 26px;font-size:15.5px}
+.done li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2.5px solid var(--mc);border-bottom:2.5px solid var(--mc);transform:rotate(-45deg)}
+.try{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.try li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:10px;padding:12px 14px;font-size:15.5px}
+.moment{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--paper);border-left:3px solid var(--mc);font-size:15px}
+.moment b{display:block;margin-bottom:2px}
+.plan{list-style:none;padding:0;margin:16px 0 0;counter-reset:s}
+.plan li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.plan li:last-child{border-bottom:1px solid var(--line)}
+.plan li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mc);color:var(--mk,#fff);font-weight:800}
+.plan li b{display:block;font-size:14px;color:var(--mc);margin-bottom:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+
+/* action report */
+.start{margin:22px 0 0;padding:24px 24px 18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.start h2{margin:0 0 4px}
+.acts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.acts li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:12px;background:var(--ms)}
+.acts .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mc);color:var(--mk);font-weight:800;font-size:14px}
+.acts .tag{display:block;font-size:12.5px;font-weight:800;color:var(--mt);letter-spacing:.02em;margin-bottom:2px}
+.acts p{margin:0;font-size:15.5px}
+.mv{border-top:0;padding:0;margin-top:22px;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.mv+.mv{margin-top:22px}
+.mv-top{background:var(--ms);padding:20px 24px 16px}
+.mv-head{margin-bottom:8px}
+.mv-head h3{color:var(--mt);font-size:24px}
+.band{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--surface);color:var(--mt);margin-left:8px;vertical-align:middle}
+.mv-bar{background:var(--surface);margin:6px 0 10px}
+.mv-top .why{margin:0;font-size:15px;color:var(--ink)}
+.mv-body{padding:18px 24px 22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box b{display:block;font-size:14px;color:var(--mt);margin-bottom:6px}
+.box ul{margin:0;padding-left:18px}
+.box li{font-size:14.5px;padding:2px 0}
+.mv h4{color:var(--ink)}
+.try li{border-left:4px solid var(--mc)}
+/* branding */
+.top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--m-r) 0 25%,var(--m-c) 25% 50%,var(--m-e) 50% 75%,var(--m-g) 75% 100%)}
+.wm{align-items:center}
+.wm .mark{display:block;flex:0 0 auto;line-height:0}
+.wm-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.wm-t b{font-size:16px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-t span{font-size:12.5px;color:var(--brand);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hero-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px 32px}
+.hero-card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--brand-soft);z-index:0}
+.hero-card > *{position:relative;z-index:1}
+.hero-card h1{font-size:clamp(30px,4.6vw,42px)}
+.hero-card .intro{grid-template-columns:1fr 210px}
+@media (max-width:700px){.hero-card .intro{grid-template-columns:1fr}.hero-card .intro .ringbox{max-width:150px}}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px;padding:0;list-style:none}
+.facts li{font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.facts li i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;transform:translateY(-1px)}
+.rep-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.rep-brand b{font-size:15px}
+.rep-brand span{font-size:12.5px;color:var(--brand);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:520px){.wm-t span{display:none}.hero-card{padding:26px 20px}}
+html[lang="ja"] .wm-t span,html[lang="ko"] .wm-t span{text-transform:none;letter-spacing:0}
+html[lang="ja"] body{font-family:"Pretendard JP Variable","Pretendard JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;word-break:normal;line-break:strict}
+.exp{margin:18px 0 4px;padding:14px 16px;border-radius:12px;background:var(--gap-soft)}
+.exp b{display:block;font-size:15px;margin-bottom:4px}
+.exp p{margin:0 0 8px}
+.exp ul{margin:0;padding-left:20px}
+.exp li{font-size:15px;padding:2px 0}
+@media print{
+  .top,.noprint{display:none!important}
+  :root{--paper:#FFFFFF}
+  body{background:#FFFFFF}
+  .wrap{padding:0}
+  .mv{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><div class="wm"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="2" width="13" height="13" rx="4" style="fill:var(--m-r)"/><rect x="17" y="2" width="13" height="13" rx="6.5" style="fill:var(--m-c)"/><rect x="2" y="17" width="13" height="13" rx="6.5" style="fill:var(--m-e)"/><rect x="17" y="17" width="13" height="13" rx="4" style="fill:var(--m-g)"/></svg></span><div class="wm-t"><b id="wm-name">Building Collaborative Teams</b><span id="wm-sub">Leader Assessment</span></div></div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ko">한국어</button><button data-lang="ja">日本語</button></div></div>
+  <div class="path" id="path" hidden></div>
+</header>
+<div class="wrap"><main id="app" aria-live="polite"></main></div>
+<script>
+(function(){
+const MOVES = {
+  R:{color:"var(--m-r)", soft:"var(--s-r)", text:"var(--t-r)", ink:"#FFFFFF", name:{en:"Respect", ko:"존중", ja:"尊重"},
+     def:{en:"Earn trust before you change things", ko:"변화를 주기 전에 신뢰를 얻는다", ja:"変える前に信頼を得る"},
+     why:{en:"Leaders we interviewed said new leaders often face an unspoken question: why is someone new telling me how to do a job I’ve done for years? The first year can be rocky, and teams tired from reorganizations notice who listens first.",
+          ko:"인터뷰한 리더들은 새로 온 리더가 종종 ‘내가 몇 년째 해 온 일을 왜 새로 온 사람이 이래라저래라 하지?’라는 말 없는 질문을 마주한다고 말했습니다. 첫해는 순탄치 않을 수 있고, 잦은 조직 개편에 지친 팀은 누가 먼저 귀 기울이는지 지켜봅니다.",
+          ja:"インタビューしたリーダーたちは、新しく来たリーダーがしばしば「何年もやってきた仕事を、なぜ新しく来た人に指図されるのか」という無言の問いに直面すると話していました。最初の1年は順調にいかないこともあり、度重なる組織変更に疲れたチームは、誰がまず耳を傾けるかを見ています。"},
+     exp:{en:["People agree in the room but don’t follow through, or go back to the old way when you’re not looking.",
+              "Bad news and early warnings reach you late, or through someone else.",
+              "Your ideas get quietly measured against “why is this person telling me how to do a job I’ve done for years?”",
+              "Experienced people disengage, or make decisions with peers they trust and route around you."],
+          ko:["회의에서는 동의하지만 실행으로 이어지지 않거나, 리더가 보지 않을 때 예전 방식으로 돌아갑니다.",
+              "나쁜 소식과 초기 경고가 늦게, 혹은 다른 사람을 통해 전달됩니다.",
+              "리더의 아이디어가 ‘내가 몇 년째 해 온 일을 왜 이 사람이 이래라저래라 하지?’라는 시선으로 조용히 평가됩니다.",
+              "경험 많은 구성원이 몰입하지 않거나, 신뢰하는 동료끼리 결정하고 리더를 거치지 않습니다."],
+          ja:["会議では同意しても実行に移されない、あるいはリーダーが見ていないところで以前のやり方に戻ってしまいます。",
+              "悪い知らせや早期の警告が遅れて、または他の人を通じて届きます。",
+              "リーダーのアイデアが「何年もこの仕事をしてきた自分に、なぜこの人が指図するのか」という目で静かに評価されます。",
+              "経験豊富なメンバーの関与が薄れたり、信頼する同僚とだけ話してリーダーを通さずに物事を決めたりします。"]}},
+  C:{color:"var(--m-c)", soft:"var(--s-c)", text:"var(--t-c)", ink:"#FFFFFF", name:{en:"Curiosity", ko:"호기심", ja:"好奇心"},
+     def:{en:"Understand before you decide", ko:"결정하기 전에 먼저 이해한다", ja:"決める前に理解する"},
+     why:{en:"Silence is easy to read as agreement. Leaders told us people rarely raise concerns in front of a senior person, and a senior leader said the fastest way to understand the organization is through conversations.",
+          ko:"침묵은 동의로 오해받기 쉽습니다. 리더들은 사람들이 상급자 앞에서 우려를 잘 꺼내지 않는다고 말했고, 한 시니어 리더는 조직을 가장 빨리 이해하는 방법은 대화라고 했습니다.",
+          ja:"沈黙は同意と誤解されがちです。リーダーたちは、人は上位者の前で懸念をなかなか口にしないと話し、あるシニアリーダーは、組織を最も早く理解する方法は対話だと述べました。"},
+     exp:{en:["Silence in meetings that you read as agreement, followed by surprises later.",
+              "Your team meets again right after meeting with you, to work out what you meant.",
+              "People fill gaps with assumptions instead of asking, and work heads in the wrong direction.",
+              "Problems surface late, as missed deadlines or incidents, rather than as early questions."],
+          ko:["회의 중의 침묵을 동의로 받아들였다가 나중에 예상치 못한 문제가 생깁니다.",
+              "리더와의 회의 직후 팀이 다시 모여 리더가 무슨 뜻이었는지 맞춥니다.",
+              "사람들이 묻는 대신 가정으로 빈칸을 채우고, 일이 엉뚱한 방향으로 갑니다.",
+              "문제가 초기의 질문이 아니라 마감 지연이나 장애로 뒤늦게 드러납니다."],
+          ja:["会議中の沈黙を同意と受け取り、後になって想定外の問題が起きます。",
+              "リーダーとの会議の直後に、チームが改めて集まってリーダーの意図をすり合わせています。",
+              "メンバーが質問する代わりに推測で空白を埋め、仕事が違う方向に進みます。",
+              "問題が早い段階の質問としてではなく、納期遅れやインシデントとして遅れて表面化します。"]}},
+  E:{color:"var(--m-e)", soft:"var(--s-e)", text:"var(--t-e)", ink:"#FFFFFF", name:{en:"Empowerment", ko:"권한 위임", ja:"エンパワーメント"},
+     def:{en:"Give people context, ownership and a voice", ko:"맥락과 오너십, 그리고 발언권을 준다", ja:"文脈とオーナーシップ、発言の機会を与える"},
+     why:{en:"Decisions are often made with full context at the top but reach teams as tasks, so people ask what they’re actually trying to achieve. Context also gets lost in handoffs between teams and time zones, and on new work without a clear process, people tend to wait for someone senior to pave the road.",
+          ko:"결정은 위에서 충분한 맥락 속에 내려지지만, 팀에는 과제로만 전달되는 경우가 많습니다. 그래서 사람들은 ‘우리가 실제로 이루려는 게 뭐지?’라고 묻습니다. 맥락은 팀 간, 시간대 간 인수인계 과정에서도 사라지고, 명확한 프로세스가 없는 새로운 일에서는 상급자가 길을 터 주기를 기다리는 경향이 있습니다.",
+          ja:"決定は上層部で十分な文脈のもとに下されても、チームにはタスクとしてだけ届くことが多く、メンバーは「私たちは実際に何を達成しようとしているのか」と問うことになります。文脈はチーム間やタイムゾーンをまたぐ引き継ぎでも失われ、明確なプロセスのない新しい仕事では、上位者が道を開いてくれるのを待つ傾向があります。"},
+     exp:{en:["People wait for you to decide, even on things they could own.",
+              "Teams ask “What are we actually trying to achieve?” and deliver work that is done but misses the point.",
+              "Ownership questions between teams keep landing back on your desk, or nobody picks them up.",
+              "Strong people decide “it’s faster if we do it ourselves” and stop sharing context with other teams."],
+          ko:["스스로 맡을 수 있는 일조차 리더가 결정해 주기를 기다립니다.",
+              "팀이 ‘우리가 실제로 이루려는 게 뭐지?’라고 묻고, 일은 끝났지만 핵심을 놓친 결과물을 냅니다.",
+              "팀 간 오너십 문제가 계속 리더에게 되돌아오거나, 아무도 맡지 않습니다.",
+              "역량 있는 사람들이 ‘우리가 직접 하는 게 빠르다’고 판단하고 다른 팀과 맥락 공유를 멈춥니다."],
+          ja:["自分で担えることでさえ、リーダーが決めるのを待つようになります。",
+              "チームが「私たちは実際に何を達成しようとしているのか」と疑問を持ち、完了はしても要点を外した成果物になります。",
+              "チーム間の担当範囲の問題が何度もリーダーのところに戻ってくるか、誰も引き受けません。",
+              "優秀なメンバーが「自分たちでやったほうが早い」と考え、他チームとの文脈の共有をやめてしまいます。"]}},
+  G:{color:"var(--m-g)", soft:"var(--s-g)", text:"var(--t-g)", ink:"#241500", name:{en:"Growth", ko:"성장", ja:"成長"},
+     def:{en:"Lift people up and develop them", ko:"사람을 끌어올리고 성장시킨다", ja:"人を引き上げ、育てる"},
+     why:{en:"Credit can stay with whoever presents upward, and strong people can be unknown in the room where their rating is decided. Leaders also want to see more people from their own teams grow into bigger roles.",
+          ko:"공은 위로 발표하는 사람에게 돌아가기 쉽고, 뛰어난 사람도 자신의 평가가 결정되는 자리에서는 아무도 모르는 사람일 수 있습니다. 리더들은 자기 팀 사람들이 더 큰 역할로 성장하는 모습을 더 보고 싶어 합니다.",
+          ja:"手柄は上に報告する人に集まりがちで、優秀な人でも自分の評価が決まる場では誰にも知られていないことがあります。リーダーたちは、自分のチームから大きな役割へ成長する人がもっと増えることを望んでいます。"},
+     exp:{en:["Strong performers feel invisible and start looking for roles elsewhere.",
+              "Credit concentrates with whoever presents upward, and the people who did the work notice.",
+              "Calibration results surprise people, and trust in the process drops.",
+              "People leave when the work they were promised, or their next step, never materializes."],
+          ko:["뛰어난 사람들이 자신이 보이지 않는다고 느끼고 다른 곳의 기회를 찾기 시작합니다.",
+              "공이 위로 발표하는 사람에게 몰리고, 실제로 일한 사람들은 그것을 알아챕니다.",
+              "캘리브레이션 결과에 사람들이 놀라고, 프로세스에 대한 신뢰가 떨어집니다.",
+              "약속받은 일이나 다음 단계가 실현되지 않으면 사람들이 떠납니다."],
+          ja:["優秀なメンバーが自分は見えていないと感じ、他の機会を探し始めます。",
+              "上に報告する人に手柄が集まり、実際に仕事をした人はそれに気づいています。",
+              "評価(キャリブレーション)の結果がメンバーにとって予想外になり、プロセスへの信頼が下がります。",
+              "約束された仕事や次のステップが実現しないと、人は離れていきます。"]}}
+};
+const ORDER = ["R","C","E","G"];
+const IMPACT = {
+  R:{why:{en:"People commit to leaders they trust. Without respect you get compliance at best, and good people stop bringing you their best thinking.",
+          ko:"사람들은 신뢰하는 리더에게 마음을 다합니다. 존중이 없으면 기껏해야 지시를 따르는 데 그치고, 좋은 사람들은 최선의 생각을 더 이상 꺼내지 않습니다.",
+          ja:"人は信頼するリーダーにこそ本気で力を注ぎます。尊重がなければ、せいぜい指示に従うだけになり、優秀な人ほど最善の考えを出さなくなります。"},
+     risk:{en:["Decisions get agreed in the room, then quietly ignored.","Problems reach you late, when they are bigger and harder to fix.","Your most experienced people disengage or leave first."],
+           ko:["회의에서 합의한 결정이 이후에 조용히 무시됩니다.","문제가 커지고 해결하기 어려워진 뒤에야 리더에게 전달됩니다.","가장 경험 많은 사람들이 먼저 몰입을 잃거나 떠납니다."],
+           ja:["会議で合意した決定が、その後静かに無視されます。","問題が大きくなり、解決が難しくなってからリーダーに届きます。","最も経験豊富なメンバーから先に意欲を失ったり、離れたりします。"]},
+     signs:{en:["Meetings are polite, but nobody pushes back.","You hear about issues from other teams or your own manager first.","People check with someone else before acting on what you said.","1:1s are status updates, and nothing personal or difficult comes up."],
+            ko:["회의는 정중하지만 아무도 반대 의견을 내지 않습니다.","문제를 다른 팀이나 내 상사를 통해 먼저 듣습니다.","사람들이 내 말대로 움직이기 전에 다른 사람에게 먼저 확인합니다.","1:1이 업무 보고로만 흘러가고, 개인적이거나 어려운 이야기는 나오지 않습니다."],
+            ja:["会議は丁寧に進むものの、誰も異論を唱えません。","問題を他のチームや自分の上司から先に聞かされます。","メンバーがあなたの指示で動く前に、別の人に確認しています。","1on1が進捗報告だけになり、個人的なことや難しい話題が出てきません。"]}},
+  C:{why:{en:"You can only decide well on what you understand. When leaders stop asking, teams stop telling, and silence starts to look like agreement.",
+          ko:"이해한 만큼만 좋은 결정을 내릴 수 있습니다. 리더가 묻지 않으면 팀도 말하지 않고, 침묵이 동의처럼 보이기 시작합니다.",
+          ja:"理解していることについてしか、良い判断はできません。リーダーが尋ねなくなるとチームも話さなくなり、沈黙が同意のように見え始めます。"},
+     risk:{en:["Decisions are made on partial information and have to be redone.","Risks stay hidden until they become incidents or missed deadlines.","People stop offering ideas because they don’t expect to be heard."],
+           ko:["불완전한 정보로 결정을 내리고 다시 해야 하는 일이 생깁니다.","위험이 장애나 마감 지연으로 터질 때까지 드러나지 않습니다.","들어 주지 않을 거라 생각해 사람들이 아이디어를 내지 않습니다."],
+           ja:["不完全な情報で決定が下され、やり直しが発生します。","リスクがインシデントや納期遅れになるまで表に出てきません。","聞いてもらえないと感じ、メンバーがアイデアを出さなくなります。"]},
+     signs:{en:["Silence in meetings that you take as agreement.","Your team meets again right after your meeting to work out what you meant.","The same few voices fill every discussion.","You are surprised by problems your team already knew about."],
+            ko:["회의 중 침묵을 동의로 받아들입니다.","회의 직후 팀이 다시 모여 리더가 무슨 뜻이었는지 맞춥니다.","매번 같은 몇 사람만 이야기합니다.","팀은 이미 알고 있던 문제에 리더만 놀랍니다."],
+            ja:["会議中の沈黙を同意と受け取っています。","会議の直後に、チームが集まってリーダーの意図をすり合わせています。","毎回同じ数人だけが発言しています。","チームはすでに知っていた問題に、リーダーだけが驚いています。"]}},
+  E:{why:{en:"Teams move fast when people know the why and can act without waiting. Without context and ownership, every decision flows back to you.",
+          ko:"사람들이 이유를 알고 기다리지 않고 움직일 수 있을 때 팀은 빨라집니다. 맥락과 오너십이 없으면 모든 결정이 리더에게 되돌아옵니다.",
+          ja:"理由を理解し、待たずに動けるとき、チームは速くなります。文脈とオーナーシップがなければ、すべての判断がリーダーに戻ってきます。"},
+     risk:{en:["You become the bottleneck, and work stalls when you are busy or away.","Work gets done but misses the point, because people don’t know the goal.","Strong people get frustrated and look for roles with more ownership."],
+           ko:["리더가 병목이 되어, 바쁘거나 자리를 비우면 일이 멈춥니다.","목표를 모르니 일은 끝나도 핵심을 놓칩니다.","역량 있는 사람들이 답답해하며 더 많은 오너십이 있는 자리를 찾습니다."],
+           ja:["リーダーがボトルネックになり、忙しいときや不在のときに仕事が止まります。","目的がわからないため、完了はしても要点を外した仕事になります。","優秀なメンバーが不満を感じ、より裁量のある役割を探し始めます。"]},
+     signs:{en:["People wait for your answer, even on things they could decide.","Someone asks, “What are we actually trying to achieve?”","Ownership questions between teams keep landing on your desk.","Handoffs to other teams or time zones lose key details."],
+            ko:["스스로 정할 수 있는 일도 리더의 답을 기다립니다.","누군가 ‘우리가 실제로 이루려는 게 뭐지?’라고 묻습니다.","팀 간 오너십 문제가 계속 리더에게 넘어옵니다.","다른 팀이나 시간대로 넘길 때 핵심 내용이 빠집니다."],
+            ja:["自分で決められることでも、リーダーの答えを待っています。","誰かが「私たちは実際に何を達成しようとしているのか」と尋ねます。","チーム間の担当範囲の問題が何度もリーダーのところに来ます。","他チームや別のタイムゾーンへの引き継ぎで、重要な情報が抜け落ちます。"]}},
+  G:{why:{en:"People stay and stretch when their work is noticed and their next step is taking shape. Without that, your best people quietly start planning their exit.",
+          ko:"자신의 일이 인정받고 다음 단계가 보일 때 사람들은 머물며 성장합니다. 그렇지 않으면 가장 뛰어난 사람들이 조용히 떠날 준비를 시작합니다.",
+          ja:"自分の仕事が認められ、次のステップが見えるとき、人は残り、成長します。そうでなければ、最も優秀な人ほど静かに次の場所を探し始めます。"},
+     risk:{en:["Your strongest performers leave for places where they are seen.","Credit gathers with whoever presents, and resentment builds.","No one is ready to step up when you need them."],
+           ko:["가장 뛰어난 사람들이 자신을 알아봐 주는 곳으로 떠납니다.","공이 발표하는 사람에게 몰리고, 불만이 쌓입니다.","필요할 때 나설 준비가 된 사람이 없습니다."],
+           ja:["最も優秀なメンバーが、自分を見てくれる場所へ移っていきます。","手柄が発表する人に集まり、不満がたまります。","必要なときに一歩前に出られる人がいません。"]},
+     signs:{en:["The same person presents the team’s work every time.","Review or calibration results surprise people on your team.","Career conversations happen once a year, or not at all.","People stop volunteering for stretch work."],
+            ko:["매번 같은 사람이 팀의 성과를 발표합니다.","평가나 캘리브레이션 결과에 팀원들이 놀랍니다.","커리어 대화가 1년에 한 번, 혹은 아예 없습니다.","사람들이 도전적인 일에 자원하지 않습니다."],
+            ja:["毎回同じ人がチームの成果を発表しています。","評価(キャリブレーション)の結果にメンバーが驚いています。","キャリアについての対話が年に一度、またはまったくありません。","挑戦的な仕事に手を挙げる人がいなくなります。"]}}
+};
+
+const FREQ_O = {en:["Rarely","Sometimes","Often","Almost always"], ko:["거의 안 함","가끔","자주","거의 항상"], ja:["ほとんどしない","ときどき","よくする","ほぼいつも"]};
+const UP = [0,1,2,3], DOWN = [3,2,1,0];
+const BEH = {
+  R:[
+    {id:"r6", sc:UP, p:{en:"Give people time to finish their point when they’re speaking more slowly or in their second language", ko:"천천히 또는 모국어가 아닌 언어로 말하는 사람에게 끝까지 말할 시간을 준다", ja:"ゆっくり、または母語ではない言語で話している人に、最後まで話す時間を与える"},
+     sug:{en:"When someone is speaking more slowly or in their second language, give them the time to finish, then build on their idea rather than summarizing it for them.", ko:"누군가 천천히 또는 모국어가 아닌 언어로 말할 때는 끝까지 말할 시간을 주고, 대신 요약하기보다 그 아이디어를 이어 발전시키세요.", ja:"誰かがゆっくり、または母語ではない言語で話しているときは、最後まで話す時間を与え、代わりに要約するのではなく、そのアイデアを発展させましょう。"}},
+    {id:"r1", sc:DOWN, p:{en:"Interrupt people before they finish their point", ko:"상대가 말을 끝내기 전에 끼어든다", ja:"相手が話し終える前に口をはさむ"},
+     sug:{en:"Set yourself a no-interruption rule this week: let every person finish before you respond, and notice how often you’re tempted to cut in.", ko:"이번 주에는 스스로 ‘끼어들지 않기’ 규칙을 정해 보세요. 모든 사람이 말을 끝낸 뒤에 답하고, 끼어들고 싶었던 순간을 알아차려 보세요.", ja:"今週は「口をはさまない」ルールを自分に課しましょう。全員が話し終えてから応答し、口をはさみたくなった瞬間に気づいてみてください。"}},
+    {id:"r2", sc:DOWN, p:{en:"Correct someone’s work in front of others, including in group chats", ko:"다른 사람들 앞에서(단체 채팅 포함) 누군가의 업무를 지적한다", ja:"他の人の前で(グループチャットを含む)誰かの仕事を指摘する"},
+     sug:{en:"Move every correction to a private, same-day conversation: the specific issue, its impact and one fix. Keep praise public.", ko:"모든 지적은 당일 1:1로 옮기세요. 구체적인 문제, 그 영향, 한 가지 개선점을 이야기하고, 칭찬은 공개적으로 하세요.", ja:"指摘はすべて当日中の1on1に移しましょう。具体的な問題、その影響、改善点を一つ伝え、称賛は公の場で行いましょう。"}},
+    {id:"r3", sc:UP, p:{en:"Thank people for specific pieces of work, naming what they did", ko:"구체적인 일을 짚어 사람들에게 감사를 표한다", ja:"具体的な仕事を挙げて感謝を伝える"},
+     sug:{en:"Each day this week, thank one person for something specific they did and say what difference it made.", ko:"이번 주에는 매일 한 사람에게 그 사람이 한 구체적인 일에 대해 감사를 표하고, 그것이 어떤 차이를 만들었는지 말하세요.", ja:"今週は毎日一人に、その人がした具体的なことへの感謝と、それがどんな違いを生んだかを伝えましょう。"}},
+    {id:"r4", sc:UP, p:{en:"Ask team members how they prefer to work or communicate, and adjust to it", ko:"팀원이 어떻게 일하고 소통하는 것을 선호하는지 묻고 그에 맞춰 조정한다", ja:"メンバーがどのように働き、コミュニケーションを取りたいかを尋ね、それに合わせる"},
+     sug:{en:"Ask each person how they prefer to work and communicate, including how they’d like to be addressed, and adjust to it.", ko:"각자 어떻게 일하고 소통하는 것을 선호하는지, 어떻게 불리고 싶은지 묻고 그에 맞춰 조정하세요.", ja:"一人ひとりに、どのように働き、コミュニケーションを取りたいか、どう呼ばれたいかを尋ね、それに合わせましょう。"}},
+    {id:"r5", sc:DOWN, p:{en:"Cancel or move 1:1s with team members", ko:"팀원과의 1:1을 취소하거나 미룬다", ja:"メンバーとの1on1をキャンセルしたり延期したりする"},
+     sug:{en:"Protect your 1:1s. Moving them again and again tells people they’re the first thing to go.", ko:"1:1 시간을 지키세요. 계속 미루면 그 사람이 가장 먼저 밀려나는 대상이라는 메시지가 됩니다.", ja:"1on1の時間を守りましょう。何度も動かすと、その人が真っ先に後回しにされる存在だというメッセージになります。"}}
+  ],
+  C:[
+    {id:"c6", sc:UP, p:{en:"Ask what someone sees that you don’t when they push back on your idea", ko:"누군가 내 생각에 반대할 때, 내가 보지 못하는 것이 무엇인지 묻는다", ja:"誰かが自分の考えに反対したとき、自分に見えていないものは何かを尋ねる"},
+     sug:{en:"When someone pushes back, ask what they see that you don’t before you explain again.", ko:"누군가 반대 의견을 낼 때는 다시 설명하기 전에, 내가 보지 못하는 것이 무엇인지 먼저 물어보세요.", ja:"誰かが反対意見を述べたら、説明し直す前に、自分に見えていないものは何かをまず尋ねましょう。"}},
+    {id:"c1", sc:UP, p:{en:"Ask for someone’s view before giving your own", ko:"내 의견을 말하기 전에 상대의 관점을 먼저 묻는다", ja:"自分の意見を言う前に、相手の見方を先に尋ねる"},
+     sug:{en:"In your next three conversations, ask for the other person’s view before you share yours.", ko:"다음 세 번의 대화에서는 내 의견을 말하기 전에 상대의 관점을 먼저 물어보세요.", ja:"次の3回の会話では、自分の意見を言う前に相手の見方を先に尋ねましょう。"}},
+    {id:"c2", sc:UP, p:{en:"Ask team members about life outside work, and follow up on things they’ve mentioned", ko:"팀원에게 업무 외의 이야기를 묻고, 전에 말한 일에 대해 다시 묻는다", ja:"メンバーに仕事以外のことを尋ね、以前話していたことについて改めて聞く"},
+     sug:{en:"Ask one team member about something outside work this week, and follow up on it next week.", ko:"이번 주에 팀원 한 명에게 업무 외의 이야기를 묻고, 다음 주에 다시 이어 가세요.", ja:"今週、メンバー一人に仕事以外のことを尋ね、翌週にその話の続きを聞きましょう。"}},
+    {id:"c3", sc:UP, p:{en:"Ask “What am I missing?” or something similar, in person or in writing", ko:"직접 또는 글로 ‘내가 놓치고 있는 게 뭘까요?’ 같은 질문을 한다", ja:"直接または文章で「自分は何を見落としているだろう?」といった質問をする"},
+     sug:{en:"Before your next decision, ask two people privately or in writing what you might be missing. People who won’t speak up in a meeting often will in writing.", ko:"다음 결정 전에 두 사람에게 따로 또는 글로 내가 놓치고 있는 것이 무엇인지 물어보세요. 회의에서 말하지 않는 사람도 글로는 의견을 주는 경우가 많습니다.", ja:"次に何かを決める前に、二人に個別にまたは文章で、自分が見落としているものは何かを尋ねましょう。会議で発言しない人も、文章なら意見をくれることがよくあります。"}},
+    {id:"c4", sc:UP, p:{en:"Change your mind, or a plan, because of something a team member said", ko:"팀원의 말 때문에 생각이나 계획을 바꾼다", ja:"メンバーの意見を受けて、考えや計画を変える"},
+     sug:{en:"Look for one plan you can improve with a team member’s input this week, and say openly that their input changed it.", ko:"이번 주에 팀원의 의견으로 개선할 수 있는 계획 하나를 찾아 바꾸고, 그 의견 덕분에 바뀌었다고 공개적으로 말하세요.", ja:"今週、メンバーの意見で改善できる計画を一つ見つけて変更し、その意見のおかげで変わったと公に伝えましょう。"}},
+    {id:"c5", sc:DOWN, p:{en:"Make decisions about your team’s work without asking anyone on the team", ko:"팀원 누구에게도 묻지 않고 팀의 업무에 관한 결정을 내린다", ja:"チームの誰にも相談せずに、チームの仕事に関する決定を下す"},
+     sug:{en:"Before your next decision about your team’s work, ask at least one person closest to the work.", ko:"팀의 업무에 관한 다음 결정을 내리기 전에, 그 일에 가장 가까운 사람에게 적어도 한 명은 먼저 물어보세요.", ja:"チームの仕事について次に決める前に、その仕事に最も近い人に少なくとも一人は相談しましょう。"}}
+  ],
+  E:[
+    {id:"e6", sc:UP, p:{en:"Invite questions in ways that don’t require speaking up in front of everyone, such as a thread or 1:1", ko:"스레드나 1:1처럼 모두 앞에서 말하지 않아도 되는 방식으로 질문을 받는다", ja:"スレッドや1on1など、全員の前で発言しなくてもよい方法で質問を受け付ける"},
+     sug:{en:"Add one line to every decision you share: why it was made and how it connects to the team’s goals. Then invite questions in a way that doesn’t require speaking up in front of everyone.", ko:"공유하는 모든 결정에 한 줄을 덧붙이세요. 왜 그렇게 결정했는지, 팀의 목표와 어떻게 연결되는지. 그리고 모두 앞에서 말하지 않아도 질문할 수 있는 방법을 열어 두세요.", ja:"共有する決定には必ず一行、なぜそう決めたのか、チームの目標とどうつながるのかを添えましょう。そして、全員の前で発言しなくても質問できる方法を用意しましょう。"}},
+    {id:"e1", sc:UP, p:{en:"Explain why a decision was made, not just what it is", ko:"결정의 내용뿐 아니라 그 이유를 설명한다", ja:"決定の内容だけでなく、その理由を説明する"},
+     sug:{en:"For every decision you share this week, explain why it was made and whether it’s the main priority or a side task.", ko:"이번 주에 공유하는 모든 결정마다 왜 그렇게 결정했는지, 핵심 우선순위인지 부수적인 일인지 설명하세요.", ja:"今週共有するすべての決定について、なぜそう決めたのか、それが最優先事項なのか付随的な仕事なのかを説明しましょう。"}},
+    {id:"e2", sc:UP, p:{en:"Hand decisions to team members and let them make them", ko:"결정을 팀원에게 맡기고 그 사람이 내리게 한다", ja:"決定をメンバーに任せ、その人に決めてもらう"},
+     sug:{en:"Pick one decision this week that someone closer to the work can make, hand it over, and say plainly that it’s their call.", ko:"이번 주에 실무에 더 가까운 사람이 내릴 수 있는 결정 하나를 골라 맡기고, 그 사람이 결정하는 것이라고 분명히 말하세요.", ja:"今週、現場により近い人が下せる決定を一つ選んで任せ、その人が決めることだとはっきり伝えましょう。"}},
+    {id:"e3", sc:UP, p:{en:"Share the bigger picture with your team: what senior leaders are prioritizing, and how your team’s work connects to other teams", ko:"팀에 더 큰 그림을 공유한다: 경영진이 무엇을 우선시하는지, 우리 팀의 일이 다른 팀과 어떻게 연결되는지", ja:"チームに全体像を共有する:経営陣が何を優先しているか、チームの仕事が他のチームとどうつながっているか"},
+     sug:{en:"In your next team meeting, spend five minutes on the bigger picture: what senior leaders are focused on this quarter, and how your team’s work connects to it and to other teams.", ko:"다음 팀 회의에서 5분을 더 큰 그림에 쓰세요. 이번 분기 경영진이 무엇에 집중하는지, 우리 팀의 일이 그것과, 그리고 다른 팀과 어떻게 연결되는지 이야기하세요.", ja:"次のチーム会議で5分間、全体像について話しましょう。今四半期に経営陣が何に注力しているか、チームの仕事がそれや他のチームとどうつながっているか。"}},
+    {id:"e4", sc:UP, p:{en:"Ask someone to explain a plan back, to check it has landed", ko:"계획이 제대로 전달되었는지 확인하려고 누군가에게 다시 설명해 보게 한다", ja:"計画が伝わったか確かめるため、誰かに説明し直してもらう"},
+     sug:{en:"After sharing a plan, ask one person to walk the team through it while you listen. You’ll hear what actually landed.", ko:"계획을 공유한 뒤 한 사람에게 팀에 그 내용을 설명해 보게 하고 들으세요. 실제로 무엇이 전달되었는지 알 수 있습니다.", ja:"計画を共有した後、一人にチームに向けて説明してもらい、聞きましょう。実際に何が伝わったかがわかります。"}},
+    {id:"e5", sc:DOWN, p:{en:"Redo or override work you’ve already handed to someone", ko:"이미 맡긴 일을 내가 다시 하거나 뒤집는다", ja:"すでに任せた仕事を自分でやり直したり、覆したりする"},
+     sug:{en:"When you’ve handed something over, give feedback instead of redoing it. Redoing work tells people the ownership wasn’t real.", ko:"맡긴 일은 직접 다시 하지 말고 피드백을 주세요. 다시 해 버리면 오너십이 진짜가 아니었다는 메시지가 됩니다.", ja:"任せた仕事は自分でやり直さず、フィードバックを伝えましょう。やり直してしまうと、オーナーシップは本物ではなかったというメッセージになります。"}}
+  ],
+  G:[
+    {id:"g6", sc:UP, p:{en:"Have team members present their own work to senior leaders", ko:"팀원이 자신의 성과를 경영진에게 직접 발표하게 한다", ja:"メンバーが自分の成果を経営陣に直接発表できるようにする"},
+     sug:{en:"When you present your team’s work, credit people by name and give the person who did it a section you rehearse together.", ko:"팀의 성과를 발표할 때는 이름을 들어 공을 인정하고, 실제로 일한 사람에게 함께 리허설한 한 파트를 맡기세요.", ja:"チームの成果を発表するときは、名前を挙げて功績を伝え、実際に仕事をした人に一緒にリハーサルしたパートを任せましょう。"}},
+    {id:"g1", sc:UP, p:{en:"Credit team members by name to people more senior", ko:"상급자에게 팀원의 이름을 들어 공을 인정한다", ja:"上位者に対して、メンバーの名前を挙げて功績を伝える"},
+     sug:{en:"Credit two people by name to a senior leader this week, in writing so it travels.", ko:"이번 주에 두 사람의 이름을 들어 경영진에게 공을 인정하세요. 글로 남기면 더 멀리 전달됩니다.", ja:"今週、二人の名前を挙げて経営陣に功績を伝えましょう。文章で残すとより広く伝わります。"}},
+    {id:"g2", sc:UP, p:{en:"Give team members feedback about how they’re growing, not just about the task", ko:"업무 결과뿐 아니라 팀원이 어떻게 성장하고 있는지에 대해 피드백을 준다", ja:"仕事の結果だけでなく、メンバーがどう成長しているかについてフィードバックする"},
+     sug:{en:"Give one person feedback this week about how they’re growing, not just about the task.", ko:"이번 주에 한 사람에게 업무 결과가 아니라 그 사람이 어떻게 성장하고 있는지에 대해 피드백을 주세요.", ja:"今週、一人に、仕事の結果ではなく、その人がどう成長しているかについてフィードバックしましょう。"}},
+    {id:"g3", sc:UP, p:{en:"Give people chances to do something new or more visible, like a presentation, meeting or decision", ko:"발표, 회의, 결정처럼 새롭거나 더 드러나는 일을 할 기회를 준다", ja:"発表、会議、意思決定など、新しいことやより目立つことに挑戦する機会を与える"},
+     sug:{en:"Give one person a chance to do something new or more visible this week, and help them prepare.", ko:"이번 주에 한 사람에게 새롭거나 더 드러나는 일을 할 기회를 주고, 준비를 도와주세요.", ja:"今週、一人に新しいことやより目立つことに挑戦する機会を与え、準備を手伝いましょう。"}},
+    {id:"g4", sc:UP, p:{en:"Speak up for team members’ work in conversations they’re not part of", ko:"팀원이 없는 자리에서 그 사람의 성과를 대변한다", ja:"メンバーがいない場で、その人の仕事を代弁する"},
+     sug:{en:"Before your next calibration or planning meeting, write two sentences on the impact of each person whose work is easy to overlook, and use them.", ko:"다음 캘리브레이션이나 계획 회의 전에, 성과가 잘 드러나지 않는 구성원 각각의 임팩트를 두 문장으로 정리해 활용하세요.", ja:"次の評価会議や計画会議の前に、成果が見落とされがちなメンバー一人ひとりのインパクトを2文でまとめ、活用しましょう。"}},
+    {id:"g5", sc:UP, p:{en:"Talk with team members about their career goals or next step", ko:"팀원과 커리어 목표나 다음 단계에 대해 이야기한다", ja:"メンバーとキャリアの目標や次のステップについて話す"},
+     sug:{en:"Ask one direct report what they want next in their career, and agree one concrete step toward it.", ko:"직속 팀원 한 명에게 커리어에서 다음에 원하는 것이 무엇인지 묻고, 그 방향으로 가는 구체적인 한 걸음을 함께 정하세요.", ja:"直属のメンバー一人に、キャリアで次に何を望んでいるかを尋ね、そこに向けた具体的な一歩を一緒に決めましょう。"}}
+  ]
+};
+
+const T = {
+  brand:{en:"Building Collaborative Teams", ko:"협업하는 팀 만들기", ja:"協働するチームづくり"},
+  product:{en:"Leader Assessment", ko:"리더 진단", ja:"リーダー診断"},
+  facts:{en:["About 6 minutes","24 everyday behaviors","Private: nothing is saved"], ko:["약 6분","일상 행동 24가지","비공개: 아무것도 저장되지 않음"], ja:["約6分","日常の行動24項目","非公開:何も保存されません"]},
+  h1:{en:"Are you building a team where everyone contributes?", ko:"모두가 기여하는 팀을 만들고 있나요?", ja:"全員が力を発揮できるチームをつくれていますか?"},
+  intro:{en:"About 6 minutes, four short parts. Each part asks how often you do six everyday inclusive behaviors. At the end you get a score, a picture of which inclusive behaviors you’re displaying, what your team may be experiencing, and specific actions to try next week.",
+         ko:"약 6분, 네 개의 짧은 파트로 구성됩니다. 각 파트에서는 여섯 가지 일상의 포용적 행동을 얼마나 자주 하는지 묻습니다. 마지막에 점수와 함께 어떤 포용적 행동을 보이고 있는지, 팀이 무엇을 경험하고 있을 수 있는지, 다음 주에 시도할 구체적인 행동을 알려 드립니다.",
+         ja:"所要時間は約6分、4つの短いパートで構成されています。各パートでは、日常のインクルーシブな行動6つをどのくらいの頻度で行っているかを尋ねます。最後に、スコアと、どのインクルーシブな行動が表れているか、チームが何を経験している可能性があるか、来週試せる具体的な行動をお伝えします。"},
+  rule1a:{en:"Be honest with yourself.", ko:"스스로에게 솔직해 주세요.", ja:"自分に正直に答えてください。"},
+  rule1b:{en:" The more honest you are, the more useful the results will be. Results will not be shared.", ko:" 솔직하게 답할수록 결과가 더 유용해집니다. 결과는 공유되지 않습니다.", ja:" 正直に答えるほど、結果はより役立ちます。結果が共有されることはありません。"},
+  rule2:{en:"There’s no time limit, so take your time with each question.", ko:"시간 제한은 없으니 천천히 읽고 답해 주세요.", ja:"時間制限はありません。一つひとつゆっくり読んで答えてください。"},
+  rule3:{en:"Your answers stay private. Nothing is saved or shared.", ko:"답변은 비공개입니다. 어디에도 저장되거나 공유되지 않습니다.", ja:"回答は誰にも共有されず、どこにも保存されません。"},
+  start:{en:"Start", ko:"시작하기", ja:"始める"}, cont:{en:"Continue", ko:"계속", ja:"次へ"}, begin:{en:"Begin", ko:"시작", ja:"開始"}, again:{en:"Take it again", ko:"다시 하기", ja:"もう一度受ける"},
+  part:{en:n=>`Part ${n} of 4`, ko:n=>`파트 ${n}/4`, ja:n=>`パート ${n}/4`},
+  secBody:{en:"Six everyday behaviors. How often do you do each one?", ko:"여섯 가지 일상 행동입니다. 각각 얼마나 자주 하나요?", ja:"日常の行動6つです。それぞれどのくらいの頻度で行っていますか?"},
+  howOften:{en:"How often", ko:"얼마나 자주", ja:"頻度"},
+  checkTitle:{en:"How often do you…", ko:"얼마나 자주…", ja:"どのくらいの頻度で…"},
+  checkHint:{en:"Think about how you usually lead, not your best day.", ko:"가장 잘한 날이 아니라 평소 어떻게 리드하는지 떠올리며 답하세요.", ja:"最も調子の良い日ではなく、普段どのようにリードしているかを思い浮かべて答えてください。"},
+  repTitle:{en:"Your leadership score", ko:"나의 리더십 점수", ja:"あなたのリーダーシップ・スコア"},
+  outOf:{en:"out of 100", ko:"100점 만점", ja:"100点満点"},
+  v:{en:["Inclusive behaviors not yet showing consistently","Displaying some inclusive behaviors","Displaying inclusive behaviors consistently"],
+     ko:["포용적 행동이 아직 꾸준히 나타나지 않습니다","포용적 행동을 일부 보여 주고 있습니다","포용적 행동을 꾸준히 보여 주고 있습니다"],
+     ja:["インクルーシブな行動がまだ安定して表れていません","インクルーシブな行動が一部表れています","インクルーシブな行動が安定して表れています"]},
+  vs:{en:["Most everyday inclusive behaviors aren’t showing up often yet. That’s common, and very fixable: start with the three actions in your plan below.","You’re displaying some inclusive behaviors, but not consistently across all four moves. Small, regular habits will make the biggest difference.","You’re doing many of the everyday things that make people feel they belong and can contribute. The work now is keeping them up under pressure and helping other leaders do the same."],
+      ko:["일상의 포용적 행동이 아직 자주 나타나지 않고 있습니다. 흔한 일이며 충분히 바꿀 수 있습니다. 아래 계획의 세 가지 행동부터 시작하세요.","포용적 행동을 일부 보여 주고 있지만, 네 가지 영역 모두에서 꾸준하지는 않습니다. 작고 규칙적인 습관이 가장 큰 차이를 만듭니다.","구성원이 소속감을 느끼고 기여할 수 있게 하는 일상의 행동을 많이 하고 있습니다. 이제는 압박 속에서도 이를 유지하고, 다른 리더들도 그렇게 하도록 돕는 것이 과제입니다."],
+      ja:["日常のインクルーシブな行動は、まだあまり表れていません。よくあることで、十分に変えられます。下の計画にある3つの行動から始めましょう。","インクルーシブな行動が一部表れていますが、4つの領域すべてで安定しているわけではありません。小さな習慣を続けることが最も大きな違いを生みます。","メンバーが帰属意識を持ち、貢献できると感じられる日常の行動を数多く実践しています。これからの課題は、プレッシャーの中でもそれを続け、他のリーダーも同じようにできるよう支えることです。"]},
+  bands:{en:["Developing","Capable","Strong"], ko:["개발 필요","양호","우수"], ja:["要開発","良好","優秀"]},
+  movesTitle:{en:"Your four moves", ko:"네 가지 영역별 결과", ja:"4つの領域の結果"},
+  doing:{en:"You’re already doing", ko:"이미 하고 있는 것", ja:"すでにできていること"},
+  startHere:{en:"Start here: your three actions for next week", ko:"여기서 시작하세요: 다음 주 세 가지 행동", ja:"ここから始めましょう:来週の3つの行動"},
+  startSub:{en:"One action from each of your lowest-scoring areas. Put them in your calendar now.", ko:"점수가 가장 낮은 영역에서 하나씩 골랐습니다. 지금 바로 캘린더에 넣으세요.", ja:"スコアが最も低い領域から一つずつ選びました。今すぐカレンダーに入れましょう。"},
+  riskTitle:{en:"What happens in your team if you don’t", ko:"이 행동이 부족하면 팀에서 일어나는 일", ja:"これが不足するとチームで起こること"},
+  riskStrong:{en:"What happens if this slips", ko:"이 행동이 약해지면 일어나는 일", ja:"これが弱まると起こること"},
+  signsTitle:{en:"How it shows up", ko:"이렇게 나타납니다", ja:"こんな形で表れます"},
+  actTitle:{en:"Do this next week", ko:"다음 주에 할 일", ja:"来週やること"},
+  expTitle:{en:"What you may experience from your team", ko:"팀에서 경험할 수 있는 일", ja:"チームで起こりうること"},
+  expSub:{en:"Leaders described these patterns in teams whose leader is weaker on this move. Watch for them on yours.", ko:"리더들이 이 영역이 약한 리더의 팀에서 나타난다고 이야기한 패턴입니다. 우리 팀에서도 나타나는지 살펴보세요.", ja:"この領域が弱いリーダーのチームで見られるパターンとして、リーダーたちが挙げたものです。自分のチームでも起きていないか注意してください。"},
+  tryNext:{en:"Try this next", ko:"다음에 시도할 것", ja:"次に試すこと"},
+  allGood:{en:"You’re displaying the core behaviors here. Keep them up, and share one example with your cohort so others can learn from it.", ko:"이 영역의 핵심 행동을 보여 주고 있습니다. 계속 유지하고, 다른 리더들이 배울 수 있도록 사례 하나를 공유해 주세요.", ja:"この領域の中心となる行動が表れています。続けるとともに、他のリーダーが学べるよう事例を一つ共有してください。"},
+  planTitle:{en:"Your plan for next week", ko:"다음 주 실행 계획", ja:"来週の実行計画"},
+  planSub:{en:"Three actions to try next week, one from each of your lowest-scoring moves. Put them in your calendar now.", ko:"점수가 가장 낮은 영역에서 하나씩, 다음 주에 시도할 세 가지 행동입니다. 지금 바로 캘린더에 넣으세요.", ja:"スコアが最も低い領域から一つずつ、来週試す3つの行動です。今すぐカレンダーに入れましょう。"},
+  planNone:{en:"No gaps stood out. Pick one behavior you want to model more visibly for other leaders, and share it in your session.", ko:"눈에 띄는 차이가 없습니다. 다른 리더들에게 더 잘 보여 주고 싶은 행동 하나를 골라 세션에서 공유하세요.", ja:"目立つ課題はありません。他のリーダーにもっと見せたい行動を一つ選び、セッションで共有してください。"},
+  bring:{en:"Bring this report to Session 1. If you’ve been a leader in your organization for two years or more, come ready to share one moment you got wrong and what you do now.", ko:"이 결과를 세션 1에 가져오세요. 현재 조직에서 2년 이상 리더로 일했다면, 잘못했던 순간 하나와 지금은 어떻게 하는지 공유할 준비를 해 주세요.", ja:"この結果をセッション1に持ってきてください。現在の組織で2年以上リーダーを務めている方は、うまくいかなかった場面を一つと、今はどうしているかを共有できるよう準備してください。"},
+  disc:{en:"This is a development tool, not a validated psychometric. Use it to decide what to practice, never for ratings or selection. Your answers were not saved anywhere.", ko:"이 도구는 역량 개발용이며 검증된 심리 검사가 아닙니다. 무엇을 연습할지 정하는 데 사용하고, 평가나 선발에는 절대 사용하지 마세요. 답변은 어디에도 저장되지 않았습니다.", ja:"このツールは能力開発のためのもので、検証済みの心理検査ではありません。何を練習するかを決めるために使い、評価や選抜には決して使わないでください。回答はどこにも保存されていません。"},
+  pdf:{en:"Download PDF", ko:"PDF로 저장", ja:"PDFをダウンロード"},
+  pdfWorking:{en:"Preparing PDF…", ko:"PDF 준비 중…", ja:"PDFを作成中…"},
+  copy:{en:"Copy report", ko:"보고서 복사", ja:"レポートをコピー"},
+  copied:{en:"Copied. Paste it into an email or document.", ko:"복사했습니다. 이메일이나 문서에 붙여 넣으세요.", ja:"コピーしました。メールや文書に貼り付けてください。"},
+  copyFail:{en:"Your browser blocked copying. Select the text below and copy it.", ko:"브라우저가 복사를 막았습니다. 아래 텍스트를 선택해 복사하세요.", ja:"ブラウザがコピーをブロックしました。下のテキストを選択してコピーしてください。"},
+  word:{en:"Download Word", ko:"Word로 저장", ja:"Wordでダウンロード"},
+  overall:{en:"Overall score", ko:"종합 점수", ja:"総合スコア"},
+  pdfHint:{en:"If the download doesn’t start, your browser’s print window opens instead. Choose “Save as PDF” there.", ko:"다운로드가 시작되지 않으면 브라우저 인쇄 창이 열립니다. 그곳에서 ‘PDF로 저장’을 선택하세요.", ja:"ダウンロードが始まらない場合は、ブラウザの印刷画面が開きます。そこで「PDFとして保存」を選んでください。"},
+  generated:{en:"Results from", ko:"진단 일자:", ja:"診断日:"}
+};
+
+const LANGS = ["en","ko","ja"];
+function detect(){ const n = (navigator.language||"").toLowerCase(); return n.startsWith("ko") ? "ko" : n.startsWith("ja") ? "ja" : "en"; }
+let lang = "en";
+try{ const s = localStorage.getItem("ilc-lang"); lang = LANGS.includes(s) ? s : detect(); }catch(e){ lang = detect(); }
+const L = x => (x && typeof x === "object" && !Array.isArray(x) && ("en" in x)) ? (x[lang] !== undefined ? x[lang] : x.en) : x;
+const LOCALE = {en:"en-US", ko:"ko-KR", ja:"ja-JP"};
+
+const steps = [{type:"intro"}];
+ORDER.forEach((m,mi)=>{ steps.push({type:"section", m, n:mi+1}); steps.push({type:"beh", m}); });
+steps.push({type:"report"});
+
+const A = {beh:{}};
+let idx = 0;
+const app = document.getElementById("app"), pathEl = document.getElementById("path");
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function chrome(){
+  document.documentElement.lang = lang;
+  document.getElementById("wm-name").textContent = L(T.brand);
+  document.getElementById("wm-sub").textContent = L(T.product);
+  document.title = L(T.brand) + " | " + L(T.product);
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true" : "false"));
+  const st = steps[idx];
+  const show = !["intro","report"].includes(st.type);
+  pathEl.hidden = !show;
+  if(show){
+    pathEl.innerHTML = ORDER.map(m=>{
+      const done = steps.slice(0, idx).filter(s=>s.m===m && s.type==="beh").length;
+      const on = st.m===m;
+      return `<div class="st${on?" on":""}"><div class="rail"><i style="width:${done*100}%;background:${MOVES[m].color}"></i></div>${esc(L(MOVES[m].name))}</div>`;
+    }).join("");
+  }
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  lang = b.dataset.lang; try{ localStorage.setItem("ilc-lang", lang); }catch(e){}
+  render();
+});
+
+function go(n){ idx=n; render(); window.scrollTo(0,0); const h=app.querySelector("h1,h2,.sec-title"); if(h){h.setAttribute("tabindex","-1"); h.focus({preventScroll:true});} }
+function next(){ go(idx+1); }
+function render(){
+  chrome();
+  const st = steps[idx];
+  ({intro:renderIntro, section:renderSection, beh:renderBeh, report:renderReport})[st.type](st);
+}
+
+function cv(v){ return (typeof v==="string" && v.startsWith("var(")) ? getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim() : v; }
+function ring(scores, size, stroke){
+  const r = (size-stroke)/2, c = 2*Math.PI*r, q = c/4, gapLen = 5, seg = q-gapLen;
+  const arcs = ORDER.map((m,i)=>{
+    const len = scores ? seg*Math.max(0,Math.min(100,scores[m]))/100 : 0;
+    return `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${cv("var(--track)")}" stroke-width="${stroke}" stroke-linecap="butt" stroke-dasharray="${seg} ${c}" stroke-dashoffset="${-(i*q)}"/>` +
+      `<circle class="arc" cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${cv(MOVES[m].color)}" stroke-width="${stroke}" stroke-linecap="butt" stroke-dasharray="${scores?len:seg} ${c}" stroke-dashoffset="${-(i*q)}" ${scores?"":"opacity=\".9\""}/>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><g transform="rotate(-90 ${size/2} ${size/2})">${arcs}</g></svg>`;
+}
+
+function renderIntro(){
+  app.innerHTML = `
+    <div class="hero-card"><div class="intro">
+      <div>
+        <div class="kicker">${esc(L(T.product))}</div>
+        <h1>${esc(L(T.h1))}</h1>
+        <ul class="facts">${L(T.facts).map((f,i)=>`<li><i style="background:${MOVES[ORDER[i]].color}"></i>${esc(f)}</li>`).join("")}</ul>
+        <p style="margin-top:14px">${esc(L(T.intro))}</p>
+        <ul class="legend">${ORDER.map(m=>`<li><i class="dot" style="background:${MOVES[m].color}"></i><div><b>${esc(L(MOVES[m].name))}</b><span>${esc(L(MOVES[m].def))}</span></div></li>`).join("")}</ul>
+        <div class="rules"><p><b>${esc(L(T.rule1a))}</b>${esc(L(T.rule1b))}</p><p>${esc(L(T.rule2))}</p></div>
+        <div class="actions"><button class="btn" id="start">${esc(L(T.start))}</button></div>
+      </div>
+      <div class="ringbox">${ring(null, 240, 22)}</div>
+    </div></div>`;
+  document.getElementById("start").onclick = next;
+}
+function seg(items, labels, store, mc){
+  return items.map(it=>`<div class="gq" role="group" aria-label="${esc(L(it.p))}"><div class="q">${esc(L(it.p))}</div><div class="seg" style="--mc:${mc}">${labels.map((l,j)=>`<button data-id="${it.id}" data-j="${j}" aria-pressed="${store[it.id]===j}">${esc(l)}</button>`).join("")}</div></div>`).join("");
+}
+function wireGrid(items){
+  const cont = document.getElementById("cont");
+  const check = ()=>{ cont.disabled = !items.every(it=>A.beh[it.id]!==undefined); };
+  app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+    A.beh[b.dataset.id] = +b.dataset.j;
+    b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b?"true":"false"));
+    check();
+  });
+  check(); cont.onclick = next;
+}
+function renderSection(st){
+  const M = MOVES[st.m];
+  app.innerHTML = `<div class="col" style="--mc:${M.color}"><div class="sec-num">${esc(L(T.part)(st.n))}</div><div class="sec-title">${esc(L(M.name))}</div><p class="sec-def">${esc(L(M.def))}</p><p class="muted">${esc(L(T.secBody))}</p><div class="actions"><button class="btn" id="go" style="background:${M.color};color:${M.ink}">${esc(L(T.begin))}</button></div></div>`;
+  document.getElementById("go").onclick = next;
+}
+function chipHTML(m, extra){ return `<span class="chip"><i style="background:${MOVES[m].color}"></i>${esc(L(MOVES[m].name))}${extra?` <em>${esc(extra)}</em>`:""}</span>`; }
+function renderBeh(st){
+  const items = BEH[st.m], M = MOVES[st.m];
+  app.innerHTML = `<div class="col" style="--mc:${M.color}"><div class="qhead">${chipHTML(st.m, L(T.howOften))}</div><h2>${esc(L(T.checkTitle))}</h2><p class="muted">${esc(L(T.checkHint))}</p>${seg(items, L(FREQ_O), A.beh, M.color)}<div class="actions"><button class="btn" id="cont" disabled style="background:${M.color};color:${M.ink}">${esc(L(T.cont))}</button></div></div>`;
+  wireGrid(items);
+}
+
+function bandIdx(p){ return p>=75?2:p>=45?1:0; }
+function score(){
+  const pct = {}, done = {}, sug = {};
+  ORDER.forEach(m=>{
+    let raw = 0, max = 0;
+    const weak = [];
+    BEH[m].forEach(b=>{ const v = b.sc[A.beh[b.id]]; raw += v; max += 3; if(v<2) weak.push({s:v, t:b.sug}); });
+    pct[m] = Math.round(raw/max*100);
+    done[m] = BEH[m].filter(b=>b.sc!==DOWN && b.sc[A.beh[b.id]]>=2);
+    sug[m] = weak.sort((x,y)=>x.s-y.s);
+  });
+  const overall = Math.round(ORDER.reduce((s,m)=>s+pct[m],0)/4);
+  return {pct, done, sug, overall};
+}
+
+let lastScore = null, dl = null;
+(async()=>{ try{ if(window.claude && typeof window.claude.use==="function"){ dl = await window.claude.use("downloads"); } }catch(e){ dl = null; } })();
+function markSVG(){ const c = ORDER.map(m=>cv(MOVES[m].color)); return `<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="${c[0]}"/><rect x="17" y="2" width="13" height="13" rx="6.5" fill="${c[1]}"/><rect x="2" y="17" width="13" height="13" rx="6.5" fill="${c[2]}"/><rect x="17" y="17" width="13" height="13" rx="4" fill="${c[3]}"/></svg>`; }
+function ringHTML(r){ return `${ring(r.pct, 220, 20)}<div class="center"><div><b>${r.overall}</b><small>${esc(L(T.outOf))}</small></div></div>`; }
+const PDF_LIBS = [
+  {src:"https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", ready:()=>!!window.html2canvas},
+  {src:"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", ready:()=>!!(window.jspdf && window.jspdf.jsPDF)}
+];
+function loadScript(lib){ return new Promise((res,rej)=>{ if(lib.ready()) return res(); const el=document.createElement("script"); el.src=lib.src; el.onload=()=>lib.ready()?res():rej(new Error("load")); el.onerror=()=>rej(new Error("load")); document.head.appendChild(el); }); }
+function withLightTheme(fn){
+  const root = document.documentElement, prev = root.getAttribute("data-theme");
+  root.setAttribute("data-theme","light");
+  const ringBox = document.getElementById("scoreRing"); if(ringBox && lastScore) ringBox.innerHTML = ringHTML(lastScore);
+  const rm = document.getElementById("repMark"); if(rm) rm.innerHTML = markSVG();
+  const restore = ()=>{ if(rm) setTimeout(()=>{ rm.innerHTML = markSVG(); },0); if(prev === null) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prev); if(ringBox && lastScore) ringBox.innerHTML = ringHTML(lastScore); };
+  return fn().finally(restore);
+}
+async function buildPdfBlob(){
+  for(const lib of PDF_LIBS) await loadScript(lib);
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  const root = document.documentElement;
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({unit:"pt", format:"a4"});
+  const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), margin = 36, cw = pw - 2*margin, maxH = ph - 2*margin;
+  const bg = getComputedStyle(root).getPropertyValue("--paper").trim() || "#ffffff";
+  const newPage = ()=>{ pdf.addPage(); pdf.setFillColor(bg); pdf.rect(0,0,pw,ph,"F"); };
+  pdf.setFillColor(bg); pdf.rect(0,0,pw,ph,"F");
+  const blocks = [...app.querySelectorAll("[data-pdf]")], canvases = [];
+  for(const b of blocks) canvases.push(await window.html2canvas(b, {scale:2, backgroundColor:bg, useCORS:true, logging:false}));
+  let y = margin;
+  for(let bi = 0; bi < blocks.length; bi++){
+    const canvas = canvases[bi], ratio = cw / canvas.width, h = canvas.height * ratio;
+    if(blocks[bi].dataset.pdf === "keep" && bi + 1 < canvases.length){
+      const nh = canvases[bi+1].height * (cw / canvases[bi+1].width);
+      if(y + h + 16 + Math.min(nh, maxH) > ph - margin && y > margin){ newPage(); y = margin; }
+    }
+    if(h <= maxH){
+      if(y + h > ph - margin){ newPage(); y = margin; }
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", margin, y, cw, h); y += h + 16;
+    } else {
+      let sy = 0; const sliceH = Math.floor(maxH / ratio);
+      while(sy < canvas.height){
+        if(y > margin){ newPage(); y = margin; }
+        const part = document.createElement("canvas"); part.width = canvas.width; part.height = Math.min(sliceH, canvas.height - sy);
+        part.getContext("2d").drawImage(canvas, 0, sy, canvas.width, part.height, 0, 0, canvas.width, part.height);
+        pdf.addImage(part.toDataURL("image/jpeg", 0.92), "JPEG", margin, y, cw, part.height * ratio); y += part.height * ratio + 16; sy += part.height;
+      }
+    }
+  }
+  return pdf.output("blob");
+}
+
+function reportData(){
+  const r = lastScore, vi = bandIdx(r.overall);
+  const lowest = ORDER.slice().sort((a,b)=>r.pct[a]-r.pct[b]);
+  const plan = lowest.filter(m=>r.sug[m].length).slice(0,3).map(m=>({m, t:r.sug[m][0].t}));
+  const date = new Date().toLocaleDateString(LOCALE[lang], {year:"numeric", month:"long", day:"numeric"});
+  return {r, vi, plan, date};
+}
+function reportText(){
+  const {r, vi, plan, date} = reportData(), out = [];
+  out.push(`${L(T.brand)}: ${L(T.product)}`, `${L(T.generated)} ${date}`, "");
+  out.push(`${L(T.overall)}: ${r.overall}/100. ${L(T.v)[vi]}`, L(T.vs)[vi], "");
+  ORDER.forEach(m=>out.push(`${L(MOVES[m].name)}: ${r.pct[m]}/100 (${L(T.bands)[bandIdx(r.pct[m])]})`));
+  out.push("", L(T.startHere).toUpperCase());
+  if(plan.length) plan.forEach((x,i)=>out.push(`${i+1}. [${L(MOVES[x.m].name)}] ${L(x.t)}`)); else out.push(L(T.planNone));
+  ORDER.forEach(m=>{
+    const I = IMPACT[m], strong = bandIdx(r.pct[m])===2;
+    out.push("", `${L(MOVES[m].name).toUpperCase()}: ${r.pct[m]}/100 (${L(T.bands)[bandIdx(r.pct[m])]})`, L(I.why), "");
+    out.push(L(strong?T.riskStrong:T.riskTitle)); L(I.risk).forEach(x=>out.push(`- ${x}`));
+    out.push("", L(T.signsTitle)); L(I.signs).forEach(x=>out.push(`- ${x}`));
+    if(r.done[m].length){ out.push("", L(T.doing)); r.done[m].forEach(c=>out.push(`- ${L(c.p)}`)); }
+    out.push("", L(T.actTitle));
+    if(r.sug[m].length) r.sug[m].slice(0,3).forEach(x=>out.push(`- ${L(x.t)}`)); else out.push(L(T.allGood));
+  });
+  out.push("", L(T.bring), "", L(T.disc));
+  return out.join("\n");
+}
+function reportHTML(){
+  const {r, vi, plan, date} = reportData();
+  const c = m=>cv(MOVES[m].color), li = a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+  let h = `<h1 style="font-size:20pt;margin:0">${esc(L(T.brand))}</h1><p style="color:#2453D6;font-weight:bold;margin:2pt 0 10pt">${esc(L(T.product))}</p>`;
+  h += `<p style="color:#5A6782">${esc(L(T.generated))} ${esc(date)}</p>`;
+  h += `<h2 style="font-size:16pt">${esc(L(T.overall))}: ${r.overall}/100</h2><p><b>${esc(L(T.v)[vi])}</b><br>${esc(L(T.vs)[vi])}</p>`;
+  h += `<table style="border-collapse:collapse;margin:6pt 0 12pt">${ORDER.map(m=>`<tr><td style="padding:3pt 14pt 3pt 0;color:${c(m)};font-weight:bold">${esc(L(MOVES[m].name))}</td><td style="padding:3pt 14pt 3pt 0">${r.pct[m]}/100</td><td style="padding:3pt 0">${esc(L(T.bands)[bandIdx(r.pct[m])])}</td></tr>`).join("")}</table>`;
+  h += `<h2 style="font-size:15pt">${esc(L(T.startHere))}</h2>`;
+  h += plan.length ? `<ol>${plan.map(x=>`<li><b style="color:${c(x.m)}">${esc(L(MOVES[x.m].name))}:</b> ${esc(L(x.t))}</li>`).join("")}</ol>` : `<p>${esc(L(T.planNone))}</p>`;
+  ORDER.forEach(m=>{
+    const I = IMPACT[m], strong = bandIdx(r.pct[m])===2;
+    h += `<h2 style="font-size:15pt;color:${c(m)};margin-top:16pt">${esc(L(MOVES[m].name))}: ${r.pct[m]}/100 (${esc(L(T.bands)[bandIdx(r.pct[m])])})</h2><p><i>${esc(L(I.why))}</i></p>`;
+    h += `<h3 style="font-size:12pt">${esc(L(strong?T.riskStrong:T.riskTitle))}</h3><ul>${li(L(I.risk))}</ul>`;
+    h += `<h3 style="font-size:12pt">${esc(L(T.signsTitle))}</h3><ul>${li(L(I.signs))}</ul>`;
+    if(r.done[m].length) h += `<h3 style="font-size:12pt">${esc(L(T.doing))}</h3><ul>${li(r.done[m].map(x=>L(x.p)))}</ul>`;
+    h += `<h3 style="font-size:12pt">${esc(L(T.actTitle))}</h3>` + (r.sug[m].length ? `<ul>${li(r.sug[m].slice(0,3).map(x=>L(x.t)))}</ul>` : `<p>${esc(L(T.allGood))}</p>`);
+  });
+  h += `<p style="margin-top:16pt">${esc(L(T.bring))}</p><p style="color:#5A6782;font-size:9pt">${esc(L(T.disc))}</p>`;
+  return h;
+}
+async function copyReport(btn){
+  const text = reportText(), html = `<div style="font-family:Arial,sans-serif;font-size:11pt">${reportHTML()}</div>`;
+  const msg = document.getElementById("copyMsg");
+  let ok = false;
+  try{
+    if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({"text/plain":new Blob([text],{type:"text/plain"}),"text/html":new Blob([html],{type:"text/html"})})]); ok = true;
+    }
+  }catch(e){ ok = false; }
+  if(!ok){ try{ await navigator.clipboard.writeText(text); ok = true; }catch(e){ ok = false; } }
+  if(!ok){
+    try{ const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); }catch(e){ ok = false; }
+  }
+  if(ok){ msg.textContent = L(T.copied); msg.hidden = false; const box = document.getElementById("copyBox"); if(box) box.hidden = true; }
+  else { msg.textContent = L(T.copyFail); msg.hidden = false; const box = document.getElementById("copyBox"); box.value = text; box.hidden = false; box.focus(); box.select(); }
+}
+async function downloadWord(btn){
+  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(L(T.brand))}</title><style>body,h1,h2,h3,p,li,td{font-family:Arial,sans-serif}</style></head><body style="font-family:Arial,sans-serif;font-size:11pt">${reportHTML()}</body></html>`;
+  const blob = new Blob(["﻿", doc], {type:"application/msword"}), filename = "building-collaborative-teams-results.doc";
+  let saved = false;
+  if(dl){ try{ await dl.save({filename, data: blob}); saved = true; }catch(e){ saved = !!(e && (e.code === "declined" || e.code === "cancelled")); } }
+  if(!saved){ try{ const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 5000); saved = true; }catch(e){} }
+  if(!saved) copyReport(btn);
+}
+async function makePdf(btn){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = L(T.pdfWorking);
+  const filename = "building-collaborative-teams-results.pdf";
+  let blob = null;
+  try{ blob = await withLightTheme(buildPdfBlob); }catch(e){ blob = null; }
+  let saved = false;
+  if(blob){
+    if(dl){
+      try{ await dl.save({filename, data: blob}); saved = true; }
+      catch(e){ saved = !!(e && (e.code === "declined" || e.code === "cancelled")); }
+    }
+    if(!saved){
+      try{ const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 5000); saved = true; }catch(e){ saved = false; }
+    }
+  }
+  btn.disabled = false; btn.textContent = label;
+  if(!saved){ try{ window.print(); }catch(e){} }
+}
+function renderReport(){
+  const r = score(), vi = bandIdx(r.overall);
+  const lowest = ORDER.slice().sort((a,b)=>r.pct[a]-r.pct[b]);
+  const plan = lowest.filter(m=>r.sug[m].length).slice(0,3).map(m=>({m, t:r.sug[m][0].t}));
+  lastScore = r;
+  const today = new Date().toLocaleDateString(LOCALE[lang], {year:"numeric", month:"long", day:"numeric"});
+  const mvars = m=>`--mc:${MOVES[m].color};--ms:${MOVES[m].soft};--mt:${MOVES[m].text};--mk:${MOVES[m].ink}`;
+  app.innerHTML = `
+    <div data-pdf>
+    <div class="rep-brand"><span id="repMark" style="line-height:0">${markSVG()}</span><div><b>${esc(L(T.brand))}</b><br><span>${esc(L(T.product))}</span></div></div>
+    <h2>${esc(L(T.repTitle))}</h2>
+    <p class="muted small">${esc(L(T.generated))} ${esc(today)}</p>
+    <div class="hero">
+      <div class="ringbox" id="scoreRing">${ringHTML(r)}</div>
+      <div><p class="verdict">${esc(L(T.v)[vi])}</p><p>${esc(L(T.vs)[vi])}</p>
+        <ul class="legend">${ORDER.map(m=>`<li><i class="dot" style="background:${MOVES[m].color}"></i><div><b style="color:${MOVES[m].text}">${esc(L(MOVES[m].name))}</b><span>${r.pct[m]} (${esc(L(T.bands)[bandIdx(r.pct[m])])})</span></div></li>`).join("")}</ul>
+      </div>
+    </div>
+    </div>
+    <div class="start" data-pdf>
+      <h2>${esc(L(T.startHere))}</h2>
+      ${plan.length?`<p class="muted small" style="margin:0">${esc(L(T.startSub))}</p><ol class="acts">${plan.map((x,i)=>`<li style="${mvars(x.m)}"><span class="n">${i+1}</span><div><span class="tag">${esc(L(MOVES[x.m].name))}</span><p>${esc(L(x.t))}</p></div></li>`).join("")}</ol>`:`<p>${esc(L(T.planNone))}</p>`}
+    </div>
+    <div class="actions noprint" data-html2canvas-ignore style="margin-top:16px"><button class="btn" id="pdf">${esc(L(T.pdf))}</button><button class="btn ghost" id="word">${esc(L(T.word))}</button><button class="btn ghost" id="copy">${esc(L(T.copy))}</button></div>
+    <div class="noprint" data-html2canvas-ignore><p class="hint" id="copyMsg" role="status" hidden style="margin:10px 0 0"></p><textarea id="copyBox" hidden readonly style="width:100%;height:180px;margin-top:8px;font:13px/1.5 inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)"></textarea><p class="hint" style="margin:8px 0 0">${esc(L(T.pdfHint))}</p></div>
+
+    <div data-pdf="keep" style="margin-top:40px"><h2 style="margin:0">${esc(L(T.movesTitle))}</h2></div>
+    ${ORDER.map(m=>{ const M = MOVES[m], I = IMPACT[m], bi = bandIdx(r.pct[m]), strong = bi===2; return `<section class="mv" data-pdf style="${mvars(m)}">
+      <div class="mv-top">
+        <div class="mv-head"><h3>${esc(L(M.name))}<span class="band">${esc(L(T.bands)[bi])}</span></h3><div class="mv-score">${r.pct[m]}<small>/100</small></div></div>
+        <div class="mv-bar"><i style="width:${r.pct[m]}%"></i></div>
+        <p class="why">${esc(L(I.why))}</p>
+      </div>
+      <div class="mv-body">
+        <div class="two">
+          <div class="box"><b>${esc(L(strong?T.riskStrong:T.riskTitle))}</b><ul>${L(I.risk).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+          <div class="box"><b>${esc(L(T.signsTitle))}</b><ul>${L(I.signs).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+        </div>
+        ${r.done[m].length?`<h4>${esc(L(T.doing))}</h4><ul class="done">${r.done[m].map(c=>`<li>${esc(L(c.p))}</li>`).join("")}</ul>`:""}
+        <h4>${esc(L(T.actTitle))}</h4>
+        ${r.sug[m].length?`<ul class="try">${r.sug[m].slice(0,3).map(s=>`<li>${esc(L(s.t))}</li>`).join("")}</ul>`:`<p>${esc(L(T.allGood))}</p>`}
+      </div>
+    </section>`; }).join("")}
+
+    <div data-pdf style="margin-top:32px">
+    <p>${esc(L(T.bring))}</p>
+    <p class="muted small">${esc(L(T.disc))}</p>
+    </div>
+    <div class="actions noprint"><button class="btn" id="pdf2">${esc(L(T.pdf))}</button><button class="btn ghost" id="word2">${esc(L(T.word))}</button><button class="btn ghost" id="copy2">${esc(L(T.copy))}</button><button class="btn ghost" id="again">${esc(L(T.again))}</button></div>`;
+  document.getElementById("again").onclick = ()=>{ location.reload(); };
+  document.getElementById("pdf").onclick = e=>makePdf(e.currentTarget);
+  document.getElementById("pdf2").onclick = e=>makePdf(e.currentTarget);
+  ["copy","copy2"].forEach(id=>document.getElementById(id).onclick = e=>copyReport(e.currentTarget));
+  ["word","word2"].forEach(id=>document.getElementById(id).onclick = e=>downloadWord(e.currentTarget));
+}
+render();
+})();
+</script>
+</body>
+</html>
