@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Priority Change | Building Collaborative Teams</title>
+<meta name="claude:search" content="A branching chat simulation for team leaders, in English, Korean and Japanese. You lead a security engineering team and must tell a senior engineer that their project is being paused for new priorities, choosing each reply. It scores Respect and Curiosity and ends with a debrief of how the conversation went.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard/1.3.9/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pretendard-jp/1.3.9/variable/pretendardvariable-jp-dynamic-subset.min.css">
+<style>
+/* Brand tokens */
+:root{
+  --m-r:#346AFF; --m-c:#D93A40; --m-e:#17894B; --m-g:#E08A00;
+  --paper:#F2F4F8; --surface:#FFFFFF; --ink:#0F1E3D; --muted:#5A6782; --line:#DCE2EC; --track:#E6EAF2;
+  --brand:#346AFF; --brand-ink:#FFFFFF; --brand-soft:#E9EFFF; --me:#346AFF; --me-ink:#FFFFFF;
+  --sam:#0F9D84; --vp:#7A5AF8; --other:#E5850B; --good:#12805C; --bad:#D9363E; --sys:#FFF6E5; --sys-ink:#7A4B00;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0D1424; --surface:#141C2F; --ink:#E8ECF5; --muted:#9AA6BF; --line:#26314A; --track:#222C42;
+    --brand:#7C9DFF; --brand-ink:#0D1424; --brand-soft:#1C2848; --me:#4A72F0; --me-ink:#FFFFFF;
+    --sam:#3CC9AE; --vp:#A893FF; --other:#F3A945; --good:#4CC28F; --bad:#F08A8F; --sys:#2E2614; --sys-ink:#F3C77A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0D1424; --surface:#141C2F; --ink:#E8ECF5; --muted:#9AA6BF; --line:#26314A; --track:#222C42;
+  --brand:#7C9DFF; --brand-ink:#0D1424; --brand-soft:#1C2848; --me:#4A72F0; --me-ink:#FFFFFF;
+  --sam:#3CC9AE; --vp:#A893FF; --other:#F3A945; --good:#4CC28F; --bad:#F08A8F; --sys:#2E2614; --sys-ink:#F3C77A;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wm{display:flex;align-items:baseline;gap:10px;min-width:0}
+.wm b{font-size:21px;font-weight:800;color:var(--brand);letter-spacing:-.03em}
+.wm span{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week{display:flex;gap:4px}
+.week i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);padding:4px 8px;border-radius:999px;background:var(--paper)}
+.week i.on{background:var(--brand);color:var(--brand-ink)}
+.week i.done{color:var(--ink)}
+.call{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.call i{width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.principles li{border-left-color:var(--mc,var(--brand))}
+.principles li small{display:block;font-size:12.5px;font-weight:700;color:var(--mc,var(--brand));margin-bottom:2px}
+.wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px}
+.col{max-width:640px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:0 0 16px}
+h2{font-size:clamp(23px,4vw,29px);line-height:1.25;letter-spacing:-.025em;font-weight:800;margin:0 0 12px}
+p{margin:0 0 14px;max-width:62ch}
+.muted{color:var(--muted)} .small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:14px 24px;font-weight:700;font-size:16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+/* intro */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:22px 0}
+.person{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.av{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+.person b{display:block;font-size:15px}
+.person span{font-size:13.5px;color:var(--muted)}
+.rules{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:6px}
+.rules p{margin:0 0 8px}.rules p:last-child{margin:0}
+/* chat */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:200px 1fr;min-height:560px}
+@media (max-width:700px){.app{grid-template-columns:1fr}.side{display:none}}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:16px 10px}
+.side h4{font-size:12.5px;color:var(--muted);margin:10px 8px 6px;font-weight:700}
+.ch{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:14.5px;color:var(--muted)}
+.ch.on{background:var(--brand-soft);color:var(--ink);font-weight:700}
+.ch .dot{width:8px;height:8px;border-radius:50%;background:var(--sam)}
+.main{display:flex;flex-direction:column;min-width:0}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:12px}
+.mhead b{font-size:16px}
+.when{font-size:13px;color:var(--muted);font-weight:500;white-space:nowrap}
+.feed{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.daysep{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);font-weight:700;margin:6px 0}
+.daysep::before,.daysep::after{content:"";flex:1;border-top:1px solid var(--line)}
+.msg{display:grid;grid-template-columns:34px 1fr;gap:10px;max-width:92%}
+.msg .av{width:34px;height:34px;font-size:13px}
+.msg .who{font-size:13.5px;font-weight:700}
+.msg .who small{font-weight:500;color:var(--muted);margin-left:6px}
+.bubble{background:var(--paper);border-radius:4px 14px 14px 14px;padding:10px 13px;font-size:15.5px;margin-top:2px}
+.me{align-self:flex-end;grid-template-columns:1fr;max-width:86%}
+.me .bubble{background:var(--me);color:var(--me-ink);border-radius:14px 4px 14px 14px}
+.me .who{text-align:right}
+.action{align-self:flex-end;font-size:13.5px;color:var(--muted);font-style:italic;max-width:86%;text-align:right}
+.sys{align-self:center;background:var(--sys);color:var(--sys-ink);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500;max-width:90%;text-align:center}
+.note{align-self:stretch;border-left:3px solid var(--brand);padding:4px 0 4px 12px;font-size:14.5px;color:var(--muted)}
+.attach{display:flex;gap:10px;align-items:center;margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600;width:fit-content}
+.attach i{width:26px;height:30px;border-radius:4px;background:var(--bad);display:inline-block}
+.meeting{align-self:stretch;background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+.meeting .lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.typing{display:inline-flex;gap:4px;padding:12px 14px;background:var(--paper);border-radius:4px 14px 14px 14px;width:fit-content}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.compose{border-top:1px solid var(--line);padding:14px 18px 18px;background:var(--surface)}
+.compose .lbl{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.choices{display:grid;gap:8px}
+.choice{display:grid;grid-template-columns:28px 1fr;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;cursor:pointer}
+.choice:hover{border-color:var(--brand)}
+.choice kbd{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);font:700 12.5px/1 "Pretendard Variable",sans-serif;color:var(--muted);background:var(--paper)}
+.choice em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
+/* debrief */
+.ending{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin:8px 0 18px}
+.ending .tag{font-size:14px;font-weight:700;color:var(--brand);margin-bottom:6px}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media (max-width:600px){.meters{grid-template-columns:1fr!important}}
+.meter{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.meter b{font-size:15px}
+.meter .v{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.meter .bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden;margin-top:6px}
+.meter .bar i{display:block;height:100%;border-radius:4px}
+.meter p{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.traj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.traj svg{display:block;width:100%;height:auto}
+.step{display:grid;grid-template-columns:86px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .d{font-size:13px;font-weight:700;color:var(--muted)}
+.step h3{font-size:16.5px;margin:0 0 4px;font-weight:800}
+.step p{margin:0 0 8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--paper)}
+.chip.up{color:var(--good)} .chip.down{color:var(--bad)}
+.principles{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.principles li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px}
+.principles b{display:block;margin-bottom:2px}
+hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+@media (prefers-reduced-motion: reduce){.typing i{animation:none}}
+.right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;flex:0 0 auto}
+.lang button{border:0;background:transparent;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(15,30,61,.12)}
+@media (max-width:620px){.week{display:none}}
+.principles li[style]{border-left-color:var(--mc)}
+/* branding: shared family with the assessment, marked as a simulation */
+.top::before{content:"";display:block;height:4px;background:repeating-linear-gradient(135deg,var(--m-r) 0 12px,var(--m-c) 12px 24px)}
+.wm{align-items:center}
+.wm .mark{display:block;flex:0 0 auto;line-height:0}
+.wm-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.wm-t b{font-size:16px;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-t span{font-size:12.5px;color:var(--muted);font-weight:700}
+.wm .simpill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:#14213D;color:#F7F8FB;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 5px 8px;border-radius:999px}
+.simpill::before{content:"";width:0;height:0;border-left:7px solid #F7F8FB;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+html[lang="ko"] .wm .simpill,html[lang="ja"] .wm .simpill{letter-spacing:0}
+html[lang="ja"] body{font-family:"Pretendard JP Variable","Pretendard JP","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,-apple-system,sans-serif;word-break:normal;line-break:strict}
+.sim-hero{position:relative;overflow:hidden;background:#14213D;color:#F2F5FC;border-radius:22px;padding:34px 32px 30px;margin-bottom:22px}
+.sim-hero::after{content:"";position:absolute;right:-70px;bottom:-90px;width:260px;height:260px;border-radius:50%;border:28px solid rgba(52,106,255,.35)}
+.sim-hero > *{position:relative;z-index:1}
+.sim-hero .kick{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);color:#FFFFFF;font-size:13px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.sim-hero .kick i{width:8px;height:8px;border-radius:50%;background:#FF7A7E}
+.sim-hero h1{color:#FFFFFF;margin-bottom:12px}
+.sim-hero p{color:#C9D4EC}
+.sim-hero .moves{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sim-hero .moves span{font-size:13.5px;font-weight:800;padding:6px 12px;border-radius:999px;background:#FFFFFF;color:#14213D}
+.sim-hero .moves span i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.fict{font-size:13.5px;color:#9FB0D6;margin:14px 0 0}
+@media (max-width:620px){.wm-t span{display:none}.sim-hero{padding:26px 20px}}
+
+</style></head>
+<body>
+<header class="top"><div class="top-in"><div class="wm"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><rect x="2" y="2" width="13" height="13" rx="4" style="fill:var(--m-r)"/><rect x="17" y="2" width="13" height="13" rx="6.5" style="fill:var(--m-c)"/><rect x="2" y="17" width="13" height="13" rx="6.5" style="fill:var(--m-e)"/><rect x="17" y="17" width="13" height="13" rx="4" style="fill:var(--m-g)"/></svg></span><div class="wm-t"><b id="wmB">Building Collaborative Teams</b><span id="wmS">The Priority Change</span></div><span class="simpill" id="wmP">Simulation</span></div><div class="right"><div class="week" id="week" hidden></div><div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="ko">한국어</button><button data-lang="ja">日本語</button></div></div></div></header>
+<div class="wrap"><main id="app" aria-live="polite"></main></div>
+<script>
+(function(){
+const KO = {"Building Collaborative Teams": "협업하는 팀 만들기", "The Priority Change": "우선순위 변경", "Simulation": "시뮬레이션", "Practice simulation": "실전 연습 시뮬레이션", "This is a practice simulation. The people and the situation are fictional, and nothing you choose is recorded.": "실전 연습용 시뮬레이션입니다. 등장인물과 상황은 가상이며, 선택한 내용은 기록되지 않습니다.", "Scored on": "평가 영역", "Senior Security Engineer, leads the monitoring platform migration": "시니어 보안 엔지니어, 모니터링 플랫폼 전환 담당", "Security engineer on your team": "팀의 보안 엔지니어", "Your VP": "담당 VP", "Made the priority call": "우선순위 변경을 결정함", "Tue 8:47 AM": "화 오전 8:47", "Tue 10:00 1:1": "화 오전 10:00 1:1", "Two weeks later": "2주 후", "What the pause really costs": "중단의 실제 비용", "Stopping now loses the vendor’s migration support until spring, and the old monitoring system keeps missing alerts every week.": "지금 멈추면 봄까지 벤더의 전환 지원을 잃고, 기존 모니터링 시스템은 매주 경보를 놓치고 있습니다.", "Sam’s personal stake": "Sam의 개인적인 이해관계", "This project was the center of Sam’s promotion case this cycle.": "이 프로젝트는 이번 사이클 Sam의 승진 케이스의 핵심이었습니다.", "Sam’s idea": "Sam의 아이디어", "The first phase, moving the highest-risk systems onto the new platform, is nearly finished. With two more weeks it could go live before the team switches.": "가장 위험도가 높은 시스템을 새 플랫폼으로 옮기는 1단계가 거의 완성되었습니다. 2주만 더 있으면 팀이 넘어가기 전에 가동할 수 있습니다.", "Direct message": "다이렉트 메시지", "Yesterday afternoon, after a spike in account takeover attempts, your VP moved your team onto login security work until January. You agreed in the room, and planned to tell Sam at Thursday’s 1:1.": "어제 오후, 계정 탈취 시도가 급증하자 VP가 팀을 1월까지 로그인 보안 업무로 옮겼습니다. 당신은 그 자리에서 동의했고, 목요일 1:1에서 Sam에게 말할 계획이었습니다.", "Is it true the monitoring platform migration is being paused? Priya mentioned it in the team channel this morning. I’d have liked to hear it from you.": "모니터링 플랫폼 전환이 중단된다는 게 사실인가요? 오늘 아침 Priya가 팀 채널에서 언급했어요. 리더님께 직접 들었으면 좋았을 것 같아요.", "Yes, it’s true, and I’m sorry you heard it that way. That’s on me; I should have called you yesterday. Can we talk at 10? I’ll move things.": "네, 사실이에요. 그런 식으로 듣게 해서 미안해요. 제 잘못이에요. 어제 바로 연락했어야 했어요. 10시에 이야기할 수 있을까요? 일정 조정할게요.", "Ok. 10 works.": "네, 10시 괜찮아요.", "Told the truth and owned how they found out": "사실을 말하고, 소식이 전해진 방식에 책임을 졌다", "Sam found out the worst way. Owning that before explaining anything stops the conversation starting with a second grievance.": "Sam은 최악의 방식으로 소식을 들었습니다. 설명하기 전에 그 부분부터 책임지면, 대화가 두 번째 불만으로 시작되지 않습니다.", "Let’s talk properly in our 1:1 on Thursday. I’ll explain everything then.": "목요일 1:1에서 제대로 이야기해요. 그때 다 설명할게요.", "Sam moves the 1:1 to today at 10 anyway.": "Sam이 결국 1:1을 오늘 10시로 당깁니다.", "Made them wait": "기다리게 했다", "Two days of silence after finding out second-hand. Sam pulled the conversation forward themselves.": "다른 사람을 통해 소식을 들은 뒤 이틀 동안의 침묵. Sam이 직접 대화를 앞당겼습니다.", "Nothing’s final yet. Let’s not get ahead of ourselves. Can we talk at 10?": "아직 확정된 건 없어요. 너무 앞서가지 말아요. 10시에 이야기할 수 있을까요?", "Ok, good to know. Priya sounded pretty sure.": "네, 알겠어요. Priya는 꽤 확신하는 것 같던데요.", "Said it wasn’t final when it was": "확정된 일을 확정되지 않았다고 말했다", "It feels kind in the moment. When Sam learns it was decided yesterday, every later reassurance is discounted.": "그 순간에는 배려처럼 느껴집니다. 하지만 어제 이미 결정되었다는 것을 Sam이 알게 되면, 이후의 모든 안심시키는 말은 신뢰를 잃습니다.", "Yes. Before we talk, what have you heard so far, and from whom?": "네. 이야기하기 전에, 지금까지 무엇을 누구에게 들었어요?", "Just Priya’s message. I’d rather hear it from you, though.": "Priya 메시지가 전부예요. 그래도 리더님께 직접 듣고 싶어요.", "You agree to talk at 10.": "10시에 이야기하기로 합니다.", "Asked questions before acknowledging": "인정하기 전에 질문부터 했다", "A fair question, asked at the wrong moment. Sam wanted the truth and an acknowledgment first.": "타당한 질문이지만 타이밍이 틀렸습니다. Sam은 먼저 사실과 인정을 원했습니다.", "1:1 video call": "1:1 화상 통화", "Tue 10:00 AM": "화 오전 10:00", "Before we start: I checked. It was decided yesterday afternoon. Why did you tell me it wasn’t final?": "시작하기 전에요. 확인해 봤는데, 어제 오후에 결정됐더라고요. 왜 확정되지 않았다고 하셨어요?", "You’re right. It was decided, and I said that because I didn’t want to have this conversation over chat. That was wrong. Let me tell you everything now.": "맞아요. 이미 결정됐어요. 채팅으로 이 이야기를 하고 싶지 않아서 그렇게 말했는데, 잘못이었어요. 지금 전부 말할게요.", "Owned the half-truth": "반쪽짜리 진실을 인정했다", "You can’t undo it, but naming it plainly stops it poisoning the rest of the conversation.": "되돌릴 수는 없지만, 분명하게 인정하면 나머지 대화까지 망치는 것을 막을 수 있습니다.", "It wasn’t final in every detail. Some things are still open.": "모든 세부 사항이 확정된 건 아니었어요. 아직 정해지지 않은 부분도 있어요.", "Defended the half-truth": "반쪽짜리 진실을 변호했다", "Technically defensible, and Sam knows it. Sam will now check everything you say.": "기술적으로는 틀린 말이 아니고, Sam도 그걸 압니다. 이제 Sam은 당신의 모든 말을 확인하려 할 것입니다.", "Let’s focus on what happens next.": "앞으로 무엇을 할지에 집중해요.", "Moved past it": "그냥 넘어갔다", "Skipping the question doesn’t make it go away; it just makes it unspoken.": "질문을 건너뛴다고 사라지지 않습니다. 말하지 않은 채로 남을 뿐입니다.", "Four months of work. We were three weeks from go-live, and I find out from a channel thread. What actually happened?": "4개월 동안 일했어요. 가동까지 3주 남았는데, 그걸 채널 스레드로 알게 됐어요. 실제로 무슨 일이 있었던 거예요?", "Ok. Help me understand what happened. We were three weeks from go-live.": "네. 무슨 일이 있었는지 이해할 수 있게 설명해 주세요. 가동까지 3주 남았었잖아요.", "Account takeover attempts doubled last month, and several customer accounts were compromised. Leadership pulled two teams onto hardening login security until January, including ours. I agreed in the room without checking with you first. I think it’s the right call, and I know it’s a real loss for this project.": "지난달 계정 탈취 시도가 두 배로 늘었고, 실제로 고객 계정 몇 개가 탈취됐어요. 경영진이 1월까지 로그인 보안을 강화하도록 우리 팀을 포함한 두 팀을 옮겼어요. 저는 먼저 Sam과 상의하지 않고 그 자리에서 동의했어요. 옳은 결정이라고 생각하지만, 이 프로젝트에는 큰 손실이라는 것도 알아요.", "Ok. I didn’t know the account takeover numbers were that bad.": "그렇군요. 계정 탈취가 그 정도인 줄은 몰랐어요.", "Gave the real reason and your own position": "실제 이유와 자신의 입장을 말했다", "Sam got the actual business reason, where you stand, and an acknowledgment of the cost, without defensiveness.": "Sam은 실제 비즈니스 이유와 당신의 입장, 그리고 손실에 대한 인정을 방어적인 태도 없이 들었습니다.", "Between us, I pushed back hard, but I was overruled.": "우리끼리 얘기지만, 저는 강하게 반대했는데 결국 밀렸어요.", "Then why are we doing it?": "그럼 왜 하는 거예요?", "Sided with Sam against the decision": "결정에 맞서 Sam의 편을 들었다", "It feels like loyalty, but it isn’t straight with Sam about where you stand, and leaves the decision with no owner Sam can reason with.": "의리처럼 느껴지지만, 당신의 실제 입장에 대해 Sam에게 솔직하지 않고, Sam이 대화할 수 있는 결정의 주인을 남기지 않습니다.", "Before I go through the details, please tell me your thoughts on all of this. What is the impact on you and your work?": "자세한 이야기 전에, 이 모든 일에 대한 Sam의 생각을 먼저 듣고 싶어요. 이 일이 Sam과 Sam의 업무에 어떤 영향을 주나요?", "Honestly, I’d rather know what happened first.": "솔직히 무슨 일이 있었는지부터 알고 싶어요.", "Asked about feelings before giving facts": "사실을 말하기 전에 감정부터 물었다", "Curiosity is right, but timing matters. When someone is angry about how they found out, they usually need the facts first.": "호기심은 맞는 방향이지만 타이밍이 중요합니다. 소식을 들은 방식 때문에 화가 난 사람에게는 보통 사실이 먼저 필요합니다.", "Honestly? Gutted. But I’d like to understand the why first.": "솔직히요? 많이 속상해요. 그래도 이유부터 이해하고 싶어요.", "Checked in before explaining": "설명하기 전에 상태를 물었다", "Sam was calm enough to take the question. It opened the door, and Sam told you what they needed next.": "Sam은 질문을 받아들일 만큼 차분했습니다. 대화의 문이 열렸고, Sam은 다음에 필요한 것을 말해 주었습니다.", "Priorities change fast here. That’s how we work, and we need to move.": "여기서는 우선순위가 빨리 바뀌어요. 원래 그렇게 일하니까 빨리 움직여야죠.", "Used the culture as the reason": "회사 문화를 이유로 들었다", "True, and useless. It explains nothing about this decision and tells Sam their four months didn’t register.": "맞는 말이지만 쓸모가 없습니다. 이 결정에 대해 아무것도 설명하지 못하고, Sam의 4개월이 의미 없었다는 메시지를 줍니다.", "So what happened?": "그래서 무슨 일이 있었던 거예요?", "Tue 10:10 AM": "화 오전 10:10", "Asked what the objection was based on": "반대 의견의 근거를 물었다", "The decision’s been made. Let’s focus on what we can control.": "결정은 이미 내려졌어요. 우리가 통제할 수 있는 것에 집중해요.", "Closed the objection": "반대 의견을 닫아 버렸다", "You’re right, that’s a big miss. Leave it with me. I’ll get this reversed.": "맞아요, 그건 큰 실수예요. 저한테 맡겨요. 결정을 뒤집어 볼게요.", "Really? That would be amazing.": "정말요? 그럼 정말 좋겠어요.", "Promised a reversal you don’t control": "통제할 수 없는 번복을 약속했다", "I hear you. That must be really frustrating.": "무슨 말인지 알아요. 정말 답답하겠어요.", "It is. But that wasn’t really my question.": "답답하죠. 그런데 제가 물은 건 그게 아니었어요.", "Empathized without asking": "묻지 않고 공감만 했다", "Acknowledging the feeling matters, but Sam asked a business question. Responding only to the emotion can feel like being managed.": "감정을 인정하는 것은 중요하지만, Sam은 비즈니스 질문을 했습니다. 감정에만 반응하면 관리당하는 느낌을 줄 수 있습니다.", "Tue 10:18 AM": "화 오전 10:18", "Fine. What do you need me to do?": "괜찮아요. 제가 뭘 하면 될까요?", "Before we get to tasks, please tell me your thoughts on all of this. What is the impact on you and your work?": "업무 이야기 전에, 이 모든 일에 대한 Sam의 생각을 듣고 싶어요. 이 일이 Sam과 Sam의 업무에 어떤 영향을 주나요?", "Didn’t take “fine” at face value": "‘괜찮다’는 말을 그대로 받아들이지 않았다", "“Fine” after a loss rarely means fine. A direct, private question gave Sam room to say what was really going on.": "무언가를 잃은 뒤의 ‘괜찮아요’는 대개 괜찮지 않다는 뜻입니다. 직접적이고 사적인 질문이 Sam에게 실제 상황을 말할 여지를 주었습니다.", "Great, thanks. Start on the login security work on Monday.": "좋아요, 고마워요. 월요일부터 로그인 보안 작업을 시작해 주세요.", "Took “fine” at face value": "‘괜찮다’는 말을 그대로 받아들였다", "You got compliance. You didn’t learn how this was really affecting Sam.": "순응은 얻었지만, 이 일이 Sam에게 실제로 어떤 영향을 주는지는 알지 못했습니다.", "Thanks for being such a team player about this.": "이렇게 팀을 먼저 생각해 줘서 고마워요.", "Praised the silence": "침묵을 칭찬했다", "Sam hasn’t agreed to anything. Praising compliance tells them disagreement isn’t welcome.": "Sam은 아직 아무것도 동의하지 않았습니다. 순응을 칭찬하면 반대 의견은 환영받지 못한다는 메시지가 됩니다.", "Can I be honest? This was the main thing in my promotion case this cycle. Now I feel like I’ve got nothing to show for the year.": "솔직하게 말해도 될까요? 이게 이번 사이클 제 승진 케이스의 핵심이었어요. 이제 올해 보여 줄 게 아무것도 없는 것 같아요.", "Thank you for telling me. That’s a real loss, and I didn’t know. What would help you most right now?": "말해 줘서 고마워요. 정말 큰 손실이고, 저는 몰랐어요. 지금 무엇이 가장 도움이 될까요?", "Knowing the work still counts for something, I guess.": "그래도 이 일이 의미가 있었다는 걸 아는 거요, 아마도.", "Acknowledged it and asked what would help": "인정하고 무엇이 도움이 될지 물었다", "You took in what Sam risked telling you and asked rather than assumed what they needed.": "Sam이 위험을 무릅쓰고 한 말을 받아들였고, 필요한 것을 추측하지 않고 물었습니다.", "Promotions are about more than one project. You’ll be fine.": "승진은 프로젝트 하나로 결정되지 않아요. 괜찮을 거예요.", "Reassured too quickly": "너무 빨리 안심시켰다", "Kind intent, but it dismisses what Sam just risked telling you.": "좋은 의도지만, Sam이 위험을 무릅쓰고 한 말을 가볍게 넘깁니다.", "Let’s keep promotion out of this conversation and talk about it separately.": "승진 이야기는 이 대화에서 빼고 따로 이야기해요.", "Shut the door on the real issue": "진짜 문제에 대한 문을 닫았다", "Sam told you what’s really at stake. Separating the topics leaves the biggest worry unaddressed.": "Sam은 진짜 걸려 있는 것을 말했습니다. 주제를 분리하면 가장 큰 걱정이 해결되지 않은 채 남습니다.", "Tue 10:24 AM": "화 오전 10:24", "The rest of the team heard from Priya before either of us said anything. People have been messaging me all morning.": "우리 둘 다 아무 말도 하기 전에 팀원들이 Priya에게 먼저 들었어요. 아침 내내 사람들이 저한테 메시지를 보내고 있어요.", "How is the team taking it? What are they most worried about?": "팀은 어떻게 받아들이고 있어요? 가장 걱정하는 게 뭐예요?", "After last year’s reorgs, they think this is the start of another one. Two of them asked me if their roles are safe.": "작년 조직 개편들 이후라, 이게 또 다른 개편의 시작이라고 생각해요. 두 명은 자기 자리가 안전한지 물어봤어요.", "Asked what the team is worried about": "팀이 무엇을 걱정하는지 물었다", "You found out the real concern isn’t this project. It’s job security after a year of reorganizations.": "진짜 걱정은 이 프로젝트가 아니라, 1년 동안 조직 개편을 겪은 뒤의 고용 불안이라는 것을 알게 되었습니다.", "Shall we tell them together this afternoon? You lead the work, so I’d like you to say what happens to it, and I’ll explain the why.": "오늘 오후에 같이 팀에 이야기할까요? 이 일을 이끈 건 Sam이니까 앞으로 어떻게 되는지는 Sam이 말하고, 이유는 제가 설명할게요.", "Yes. I’d like that.": "네, 그게 좋겠어요.", "Let Sam speak for their own work": "Sam이 자신의 일에 대해 직접 말하게 했다", "The team hears it from the person who led it, with you standing behind the decision. You still don’t know what the team is worried about.": "팀은 이 일을 이끈 사람에게서 소식을 듣고, 당신은 그 결정을 뒷받침합니다. 하지만 팀이 무엇을 걱정하는지는 여전히 모릅니다.", "I’ll post an update in the channel today to set the record straight.": "오늘 채널에 업데이트를 올려서 정확히 정리할게요.", "Spoke for Sam’s work without Sam": "Sam 없이 Sam의 일에 대해 말했다", "Clear and quick, but Sam’s four months get summarized by someone else, and you don’t find out what people are worried about.": "명확하고 빠르지만, Sam의 4개월은 다른 사람이 요약하게 되고, 사람들이 무엇을 걱정하는지도 알지 못합니다.", "They’ll be fine. It’s a temporary change.": "괜찮을 거예요. 일시적인 변화예요.", "I hope so.": "그러길 바라요.", "Assumed you knew how the team felt": "팀의 기분을 안다고 가정했다", "You answered a question nobody asked and missed the one people were actually asking.": "아무도 묻지 않은 질문에 답하고, 사람들이 실제로 묻고 있던 질문은 놓쳤습니다.", "Tue 10:30 AM": "화 오전 10:30", "Ok. Anything else?": "네. 다른 건요?", "One more question. If it were up to you, what would you do with the migration before we switch?": "하나만 더 물어볼게요. Sam이 결정할 수 있다면, 팀이 넘어가기 전에 모니터링 플랫폼 작업을 어떻게 하겠어요?", "Honestly? The first phase, moving our highest-risk systems onto the new platform, is nearly done. Two more weeks and it’s live. Then we switch.": "솔직히요? 가장 위험도가 높은 시스템을 새 플랫폼으로 옮기는 1단계가 거의 끝났어요. 2주만 더 있으면 가동할 수 있어요. 그다음에 넘어가면 돼요.", "You take Sam’s proposal to your VP, with Sam. The VP agrees to two weeks.": "당신은 Sam과 함께 그 제안을 VP에게 가져갑니다. VP는 2주를 허락합니다.", "Asked what they would do": "Sam이라면 어떻게 할지 물었다", "The person closest to the work often has the best option. You only find it if you ask.": "일에 가장 가까운 사람이 가장 좋은 선택지를 갖고 있는 경우가 많습니다. 물어봐야만 알 수 있습니다.", "No, I think we’ve covered it. Thanks for being so professional about this.": "아니요, 다 이야기한 것 같아요. 이렇게 프로답게 받아들여 줘서 고마워요.", "Closed without asking for ideas": "아이디어를 묻지 않고 마무리했다", "Polite, but the conversation ends on your agenda, not Sam’s.": "예의 바르지만, 대화가 Sam이 아닌 당신의 의제로 끝납니다.", "Let’s check in again Thursday. I’d like to hear how you’re feeling after a couple of days.": "목요일에 다시 이야기해요. 며칠 지나고 Sam이 어떤지 듣고 싶어요.", "Ok. Thanks.": "네. 고마워요.", "Committed to follow up": "후속 대화를 약속했다", "Respectful: you’re not treating one conversation as the end of it. One more question today might have surfaced something useful.": "존중하는 태도입니다. 한 번의 대화로 끝내지 않았습니다. 오늘 질문을 하나 더 했다면 유용한 것을 알게 되었을 수도 있습니다.", "Let me know if anything else comes up.": "다른 일이 생기면 알려 줘요.", "Will do.": "그럴게요.", "Left it to Sam to raise things": "말을 꺼내는 일을 Sam에게 맡겼다", "An open door is good, but after a loss, most people won’t walk through it unprompted.": "열린 문은 좋지만, 무언가를 잃은 뒤에는 대부분 먼저 들어오지 않습니다.", "You asked the VP to reverse the decision. The answer was no.": "VP에게 결정을 번복해 달라고 요청했습니다. 답은 ‘아니요’였습니다.", "Any news on getting the monitoring migration back?": "모니터링 플랫폼 전환 작업 다시 가져오는 거, 소식 있어요?", "The VP said no. I shouldn’t have promised a reversal, and I’m sorry. I’d like to understand what would help most now.": "VP가 안 된다고 했어요. 번복을 약속하지 말았어야 했어요. 미안해요. 지금 무엇이 가장 도움이 될지 이해하고 싶어요.", "Ok. Thanks for being straight with me.": "알겠어요. 솔직하게 말해 줘서 고마워요.", "Owned the broken promise": "깨진 약속을 인정했다", "Recovering from an overpromise starts with saying it plainly. It still costs you.": "지나친 약속에서 회복하는 것은 분명하게 말하는 것에서 시작됩니다. 그래도 대가는 따릅니다.", "It’s out of my hands now, unfortunately.": "안타깝지만 이제 제 손을 떠났어요.", "Let the promise quietly die": "약속을 조용히 묻어 두었다", "Sam lost the project twice: once to the decision, once to your promise.": "Sam은 프로젝트를 두 번 잃었습니다. 한 번은 결정 때문에, 한 번은 당신의 약속 때문에.", "The 1:1": "1:1", "What do you say?": "뭐라고 말할까요?", "Choose your reply": "답장을 선택하세요", "See how it ended": "결말 보기", "I still think pausing was the wrong call, but thanks for actually listening. The first phase goes live Friday, then I’m all in on login security.": "중단이 잘못된 결정이라는 생각은 여전하지만, 진짜로 들어 주셔서 고마워요. 1단계는 금요일에 가동되고, 그다음엔 로그인 보안에 전념할게요.", "I still think pausing was the wrong call, but thanks for actually listening. I’m in.": "중단이 잘못된 결정이라는 생각은 여전하지만, 진짜로 들어 주셔서 고마워요. 저도 함께할게요.", "Thanks for being straight with me about all this. Started on the login security work.": "이 모든 일에 대해 솔직하게 말해 주셔서 고마워요. 로그인 보안 업무 시작했어요.", "Thanks for asking about everything. I’m still not sure where I stand, honestly.": "여러 가지 물어봐 주셔서 고마워요. 그런데 솔직히 제가 어떤 상황인지는 아직 잘 모르겠어요.", "I wanted you to hear this from me first. I’ve accepted an offer at another company. I’d been talking to them for a while, and the last two weeks made up my mind.": "먼저 직접 말씀드리고 싶었어요. 다른 회사의 오퍼를 수락했어요. 한동안 이야기해 오던 곳인데, 지난 2주가 마음을 굳히게 했어요.", "Friday, 5:12 PM": "금요일 오후 5:12", "Heard and respected": "들어 주고 존중받았다고 느낌", "Sam still disagrees with the decision, but felt respected and understood. You also found out things that changed what happened next. That’s what Respect and Curiosity do together.": "Sam은 여전히 결정에 동의하지 않지만, 존중받고 이해받았다고 느꼈습니다. 또한 이후의 결과를 바꾼 것들을 알게 되었습니다. 존중과 호기심이 함께할 때 생기는 일입니다.", "Respected, but not understood": "존중받았지만 이해받지 못함", "You were honest and owned your part, and Sam trusts you. But you didn’t ask enough to find out what Sam, and the team, were really dealing with.": "정직했고 자신의 몫을 책임졌기에 Sam은 당신을 신뢰합니다. 하지만 Sam과 팀이 실제로 무엇을 겪고 있는지 알아낼 만큼 묻지는 않았습니다.", "Understood, but not respected": "이해받았지만 존중받지 못함", "You asked good questions and learned a lot. But how the news reached Sam, and how you handled the hard moments, left Sam unsure you’re straight with them.": "좋은 질문을 했고 많은 것을 알게 되었습니다. 하지만 소식이 전해진 방식과 어려운 순간을 다룬 방식 때문에, Sam은 당신이 솔직한지 확신하지 못합니다.", "Leaving the company": "회사를 떠나기로 함", "Sam felt neither respected nor heard, and has accepted a job at another company. The decision itself isn’t what drove Sam away; the conversation about it was.": "Sam은 존중받지도, 이해받지도 못했다고 느꼈고, 다른 회사의 오퍼를 수락했습니다. Sam을 떠나게 만든 것은 결정 자체가 아니라 그 결정에 대한 대화였습니다.", "Respect and curiosity through the conversation": "대화 전반의 존중과 호기심", "Tell them first, and own how they found out.": "먼저 말하고, 소식이 전해진 방식에 책임을 지세요.", "Before you explain anything, take responsibility for the way the news reached them.": "무엇이든 설명하기 전에, 소식이 그렇게 전해진 데 대한 책임부터 지세요.", "Give the real reason and your own position.": "실제 이유와 자신의 입장을 말하세요.", "“Leadership decided,” “it wasn’t final” and “I was overruled” all leave Sam without a straight answer.": "‘경영진이 결정했다’, ‘아직 확정되지 않았다’, ‘나는 반대했다’는 모두 Sam에게 솔직한 답을 주지 못합니다.", "Don’t promise what you don’t control.": "통제할 수 없는 것을 약속하지 마세요.", "An honest “I can’t change it, but here’s what I can do” respects people more than a promise you can’t keep.": "‘바꿀 수는 없지만 내가 할 수 있는 것은 이것이다’라는 정직한 말이 지킬 수 없는 약속보다 사람을 더 존중합니다.", "Let people speak for their own work.": "자신의 일에 대해서는 본인이 말하게 하세요.", "When Sam’s project changes, Sam should be part of telling the team.": "Sam의 프로젝트가 바뀔 때, 팀에 알리는 자리에 Sam이 함께해야 합니다.", "Facts first when someone is angry, then ask.": "화가 난 사람에게는 사실을 먼저, 그다음에 질문하세요.", "Curiosity is the right instinct; timing decides whether it lands as care or avoidance.": "호기심은 올바른 본능이지만, 타이밍에 따라 배려로 느껴질지 회피로 느껴질지가 달라집니다.", "Treat the objection as information.": "반대 의견을 정보로 받아들이세요.", "Ask what a pushback is based on before you defend the decision.": "결정을 변호하기 전에, 반대 의견의 근거가 무엇인지 물어보세요.", "“Fine” rarely means fine.": "‘괜찮아요’는 대개 괜찮지 않습니다.", "Ask directly and privately how the change affects them, and what the team is worried about.": "변화가 그 사람에게 어떤 영향을 주는지, 팀이 무엇을 걱정하는지 직접, 따로 물어보세요.", "Ask what they would do.": "그 사람이라면 어떻게 할지 물어보세요.", "The person closest to the work often has the best option. You only hear it if you ask.": "일에 가장 가까운 사람이 가장 좋은 선택지를 갖고 있는 경우가 많습니다. 물어봐야만 들을 수 있습니다.", "Did Sam feel you were honest with them and valued their work?": "Sam은 당신이 정직하고 자신의 일을 소중히 여긴다고 느꼈을까요?", "Did you seek to understand Sam’s view before deciding what to say?": "무엇을 말할지 정하기 전에 Sam의 관점을 이해하려고 했나요?", "The Priority Change: a simulation": "우선순위 변경: 시뮬레이션", "You lead a security engineering team. Sam, a senior security engineer, has spent four months leading the migration to a new security monitoring platform. It’s three weeks from going live.": "당신은 보안 엔지니어링 팀을 이끌고 있습니다. 시니어 보안 엔지니어 Sam은 4개월 동안 새 보안 모니터링 플랫폼으로의 전환을 이끌어 왔고, 가동까지 3주가 남았습니다.", "Yesterday, after a spike in account takeover attempts, your VP moved your team onto login security work until January. The data behind it is solid, and you agreed in the room. You planned to tell Sam at Thursday’s 1:1. It’s Tuesday morning.": "어제, 계정 탈취 시도가 급증하자 VP가 팀을 1월까지 로그인 보안 업무로 옮겼습니다. 근거 데이터는 탄탄했고, 당신은 그 자리에서 동의했습니다. 목요일 1:1에서 Sam에게 말할 계획이었습니다. 지금은 화요일 아침입니다.", "This conversation is about two moves: Respect and Curiosity.": "이 대화는 존중과 호기심, 두 가지 영역에 관한 것입니다.", "No timer. Nothing is saved. At the end you’ll see how Sam experienced the conversation and what you found out.": "시간 제한은 없으며 아무것도 저장되지 않습니다. 마지막에 Sam이 대화를 어떻게 경험했는지, 무엇을 알게 되었는지 보여 드립니다.", "Start": "시작하기", "You": "나", "💡 You found out: ": "💡 알게 된 것: ", "Direct messages": "다이렉트 메시지", "Calls": "통화", "1:1 with Sam": "Sam과 1:1", "What you’ve found out": "알게 된 것", "Live": "통화 중", "Message": "메시지", "Msg": "메시지", "Later": "이후", "Continue": "계속", "See how Sam experienced it": "Sam이 어떻게 느꼈는지 보기", "How it ended": "결말", "Respect": "존중", "Curiosity": "호기심", "What you found out": "알게 된 것", "Found": "알아냄", "Missed": "놓침", "The conversation, reply by reply": "답변별로 돌아보기", "What Respect and Curiosity look like here": "이 대화에서 존중과 호기심이란", "Try the conversation again": "다시 해 보기", "Sam": "Sam", "Priya": "Priya", "I get that login security matters. But stopping now has a cost too. We lose the vendor’s migration support until spring, and the old monitoring system keeps missing alerts every week we wait. Did anyone actually look at that?": "로그인 보안이 중요하다는 건 알아요. 그런데 지금 멈추는 것도 비용이 있어요. 봄까지 벤더의 전환 지원을 잃게 되고, 기다리는 매주 기존 모니터링 시스템이 경보를 놓치고 있어요. 누가 그걸 제대로 봤나요?", "Probably not in enough detail. Tell me more: how many alerts are we missing, and what would losing the vendor support mean in practice?": "충분히 자세히 보지는 않았을 거예요. 더 말해 줘요. 경보를 얼마나 놓치고 있고, 벤더 지원을 잃으면 실제로 어떻게 돼요?", "We missed eleven high-severity alerts last month. Without the vendor, the migration slips by at least four months.": "지난달 심각도 높은 경보를 열한 건 놓쳤어요. 벤더 지원이 없으면 전환이 최소 4개월은 늦어져요.", "Sam’s pushback was a security argument against a security decision. You dug into it instead of defending, and now have evidence worth taking to your VP.": "Sam의 반대는 보안 결정에 대한 보안 논리였습니다. 결정을 변호하는 대신 깊이 물었고, 이제 VP에게 가져갈 만한 근거를 얻었습니다.", "Efficient, and you never explored the risk Sam raised. Sam learned that pushing back is pointless.": "효율적이지만, Sam이 제기한 위험을 끝내 살펴보지 않았습니다. Sam은 반대해 봐야 소용없다는 것을 배웠습니다.", "It feels supportive today, but it isn’t honest. If the VP says no, Sam loses the project twice. You also didn’t dig into the evidence Sam raised.": "지금은 지지하는 것처럼 느껴지지만 정직하지 않습니다. VP가 거절하면 Sam은 프로젝트를 두 번 잃습니다. 그리고 Sam이 제기한 근거도 자세히 살펴보지 않았습니다.", "How the team is really feeling": "팀의 진짜 분위기", "The team has been quietly unhappy for months, with constant reprioritizing and repeated reorganizations, and nobody says it in meetings. This pause will demotivate them further.": "팀은 잦은 우선순위 변경과 반복된 조직 개편으로 몇 달째 조용히 불만이 쌓여 있었고, 회의에서는 아무도 말하지 않습니다. 이번 중단은 팀의 의욕을 더 떨어뜨릴 것입니다.", "Honestly? People have been quietly unhappy for a while. Constant reprioritizing, three reorgs in a year. Nobody says it in meetings. This is going to hit them hard.": "솔직히요? 사람들이 한동안 조용히 불만이 많았어요. 계속 바뀌는 우선순위에, 1년에 조직 개편이 세 번이었잖아요. 회의에서는 아무도 말 안 해요. 이번 일로 많이 꺾일 거예요.", "Asked how the team is really feeling": "팀의 진짜 분위기를 물었다", "Sam told you something nobody says in meetings: the team has been quietly unhappy for months, and this will demotivate them further. Sam only told you because the trust was there.": "Sam은 회의에서 아무도 하지 않는 이야기를 해 주었습니다. 팀은 몇 달째 조용히 불만이 쌓여 있었고, 이번 일로 의욕이 더 떨어질 것입니다. 신뢰가 있었기에 Sam이 말해 준 것입니다.", "They’re a bit surprised. They’ll be ok.": "좀 놀란 정도예요. 괜찮을 거예요.", "Asked, but Sam didn’t feel safe to answer": "물었지만, Sam은 솔직하게 답할 만큼 안전하다고 느끼지 못했다", "The right question, but Sam didn’t trust you enough yet to tell the truth about the team. The answer you got was the safe one.": "맞는 질문이었지만, Sam은 아직 팀의 실제 상황을 말할 만큼 당신을 신뢰하지 않았습니다. 돌아온 답은 무난한 답이었습니다.", " The decision isn’t yours to reverse, but how Sam experiences it is, and so is how much you find out. Sam knows three things you don’t. Whether you learn them depends on what you ask, and on whether Sam trusts you enough to answer.": " 결정을 번복하는 것은 당신의 몫이 아니지만, Sam이 이 일을 어떻게 경험하는지, 그리고 당신이 얼마나 알아내는지는 당신에게 달려 있습니다. Sam은 당신이 모르는 세 가지를 알고 있습니다. 그것을 알게 될지는 무엇을 묻느냐, 그리고 Sam이 답할 만큼 당신을 신뢰하느냐에 달려 있습니다.", "Sam knew three things you didn’t. Each one was available, if you asked and Sam trusted you enough to answer.": "Sam은 당신이 모르는 세 가지를 알고 있었습니다. 물어보고, Sam이 답할 만큼 당신을 신뢰했다면 모두 알 수 있었습니다."};
+const JA = {"Building Collaborative Teams": "協働するチームづくり", "The Priority Change": "優先順位の変更", "Simulation": "シミュレーション", "Practice simulation": "実践練習シミュレーション", "This is a practice simulation. The people and the situation are fictional, and nothing you choose is recorded.": "これは練習用のシミュレーションです。登場人物と状況は架空のもので、あなたの選択は記録されません。", "Scored on": "評価する領域", "Senior Security Engineer, leads the monitoring platform migration": "シニアセキュリティエンジニア。監視プラットフォーム移行のリーダー", "Security engineer on your team": "あなたのチームのセキュリティエンジニア", "Your VP": "あなたの上司(VP)", "Made the priority call": "優先順位を決定した人", "Tue 8:47 AM": "火 8:47", "Tue 10:00 1:1": "火 10:00 1on1", "Two weeks later": "2週間後", "What the pause really costs": "中断が本当にもたらすもの", "Stopping now loses the vendor’s migration support until spring, and the old monitoring system keeps missing alerts every week.": "今止めると、ベンダーの移行サポートは春まで受けられなくなり、古い監視システムは毎週アラートを見逃し続けます。", "Sam’s personal stake": "サムにとっての重み", "This project was the center of Sam’s promotion case this cycle.": "このプロジェクトは、今期のサムの昇進ケースの中心でした。", "Sam’s idea": "サムのアイデア", "The first phase, moving the highest-risk systems onto the new platform, is nearly finished. With two more weeks it could go live before the team switches.": "第1フェーズ(最もリスクの高いシステムを新しいプラットフォームへ移す作業)はほぼ完了しています。あと2週間あれば、チームが切り替わる前に本番稼働できます。", "Direct message": "ダイレクトメッセージ", "Yesterday afternoon, after a spike in account takeover attempts, your VP moved your team onto login security work until January. You agreed in the room, and planned to tell Sam at Thursday’s 1:1.": "昨日の午後、アカウント乗っ取りの試みが急増したことを受けて、VPはあなたのチームを1月までログインセキュリティの作業に移しました。あなたはその場で同意し、木曜日の1on1でサムに伝えるつもりでした。", "Is it true the monitoring platform migration is being paused? Priya mentioned it in the team channel this morning. I’d have liked to hear it from you.": "監視プラットフォームの移行が中断されるって本当ですか?今朝、プリヤがチームチャンネルで言っていました。できれば直接あなたから聞きたかったです。", "Yes, it’s true, and I’m sorry you heard it that way. That’s on me; I should have called you yesterday. Can we talk at 10? I’ll move things.": "うん、本当です。そんな形で知ることになってしまって申し訳ない。私の責任です。昨日のうちに電話するべきでした。10時に話せますか?予定を空けます。", "Ok. 10 works.": "わかりました。10時で大丈夫です。", "Told the truth and owned how they found out": "事実を伝え、知らせ方の責任を認めた", "Sam found out the worst way. Owning that before explaining anything stops the conversation starting with a second grievance.": "サムは最悪の形で知りました。説明の前にそのことを認めたことで、二つ目の不満から会話が始まるのを防げました。", "Let’s talk properly in our 1:1 on Thursday. I’ll explain everything then.": "木曜日の1on1でしっかり話しましょう。そのときにすべて説明します。", "Sam moves the 1:1 to today at 10 anyway.": "それでもサムは、1on1を今日の10時に前倒ししてきます。", "Made them wait": "相手を待たせた", "Two days of silence after finding out second-hand. Sam pulled the conversation forward themselves.": "人づてに知ったうえに、2日間の沈黙。サムは自分から会話を前倒ししました。", "Nothing’s final yet. Let’s not get ahead of ourselves. Can we talk at 10?": "まだ何も決まっていないよ。先走らないようにしましょう。10時に話せますか?", "Ok, good to know. Priya sounded pretty sure.": "わかりました、それならよかったです。でもプリヤはかなり確信していましたよ。", "Said it wasn’t final when it was": "決まっていたのに「まだ決まっていない」と言った", "It feels kind in the moment. When Sam learns it was decided yesterday, every later reassurance is discounted.": "その場では優しく感じられます。でも昨日すでに決まっていたとサムが知れば、その後のどんな安心させる言葉も割り引いて受け取られます。", "Yes. Before we talk, what have you heard so far, and from whom?": "うん。話す前に、これまでに何を、誰から聞いていますか?", "Just Priya’s message. I’d rather hear it from you, though.": "プリヤのメッセージだけです。でも、あなたから直接聞きたいです。", "You agree to talk at 10.": "10時に話すことで合意します。", "Asked questions before acknowledging": "認める前に質問した", "A fair question, asked at the wrong moment. Sam wanted the truth and an acknowledgment first.": "質問としては妥当ですが、タイミングが違いました。サムはまず事実と、そのことへの認めの言葉を求めていました。", "1:1 video call": "1on1ビデオ通話", "Tue 10:00 AM": "火 10:00", "Before we start: I checked. It was decided yesterday afternoon. Why did you tell me it wasn’t final?": "始める前に。確認しました。昨日の午後に決まっていましたよね。なぜまだ決まっていないと言ったんですか?", "You’re right. It was decided, and I said that because I didn’t want to have this conversation over chat. That was wrong. Let me tell you everything now.": "その通りです。決まっていました。チャットでこの話をしたくなくてああ言ったけれど、それは間違いでした。今、すべて話させてください。", "Owned the half-truth": "半分の真実だったことを認めた", "You can’t undo it, but naming it plainly stops it poisoning the rest of the conversation.": "取り消すことはできませんが、はっきり認めることで、残りの会話まで損なわれるのを防げます。", "It wasn’t final in every detail. Some things are still open.": "細かいところまですべて決まったわけではないんです。まだ決まっていないこともあります。", "Defended the half-truth": "半分の真実を正当化した", "Technically defensible, and Sam knows it. Sam will now check everything you say.": "言い分としては成り立ちますが、サムもそれをわかっています。サムはこれから、あなたの言うことすべてを確かめるようになります。", "Let’s focus on what happens next.": "これからどうするかに集中しましょう。", "Moved past it": "話を流した", "Skipping the question doesn’t make it go away; it just makes it unspoken.": "質問を飛ばしても、問題は消えません。口に出されなくなるだけです。", "Four months of work. We were three weeks from go-live, and I find out from a channel thread. What actually happened?": "4か月の仕事です。本番稼働まであと3週間だったのに、チャンネルのスレッドで知るなんて。実際に何があったんですか?", "Ok. Help me understand what happened. We were three weeks from go-live.": "わかりました。何があったのか教えてください。本番稼働まであと3週間だったんです。", "Account takeover attempts doubled last month, and several customer accounts were compromised. Leadership pulled two teams onto hardening login security until January, including ours. I agreed in the room without checking with you first. I think it’s the right call, and I know it’s a real loss for this project.": "先月、アカウント乗っ取りの試みが倍増して、何人かのお客様のアカウントが侵害されました。経営陣は1月まで二つのチームをログインセキュリティの強化に充てることを決め、うちのチームもその一つです。私はあなたに確認せずにその場で同意しました。正しい判断だと思っていますが、このプロジェクトにとって大きな損失だということもわかっています。", "Ok. I didn’t know the account takeover numbers were that bad.": "そうですか。アカウント乗っ取りの数字がそこまで悪いとは知りませんでした。", "Gave the real reason and your own position": "本当の理由と自分の立場を伝えた", "Sam got the actual business reason, where you stand, and an acknowledgment of the cost, without defensiveness.": "サムは、実際のビジネス上の理由、あなたの立場、そして損失への認めの言葉を、言い訳なしで受け取りました。", "Between us, I pushed back hard, but I was overruled.": "ここだけの話、強く反対したんだけど、押し切られてしまったんです。", "Then why are we doing it?": "じゃあ、なぜそれをやるんですか?", "Sided with Sam against the decision": "決定に反対してサムの側についた", "It feels like loyalty, but it isn’t straight with Sam about where you stand, and leaves the decision with no owner Sam can reason with.": "忠誠心のように感じられますが、自分の立場についてサムに正直ではありません。そして、サムが話し合える決定の責任者がいなくなってしまいます。", "Before I go through the details, please tell me your thoughts on all of this. What is the impact on you and your work?": "詳しく説明する前に、今回のことについてあなたの考えを聞かせてください。あなた自身とあなたの仕事にどんな影響がありますか?", "Honestly, I’d rather know what happened first.": "正直、まず何があったのかを知りたいです。", "Asked about feelings before giving facts": "事実より先に気持ちを尋ねた", "Curiosity is right, but timing matters. When someone is angry about how they found out, they usually need the facts first.": "好奇心は正しいのですが、タイミングが大切です。知らされ方に怒っている人は、たいていまず事実を必要としています。", "Honestly? Gutted. But I’d like to understand the why first.": "正直に言うと?がっかりしています。でも、まずは理由を理解したいです。", "Checked in before explaining": "説明の前に気持ちを確かめた", "Sam was calm enough to take the question. It opened the door, and Sam told you what they needed next.": "サムは質問を受け止められるくらい落ち着いていました。扉が開き、サムは次に何が必要かを教えてくれました。", "Priorities change fast here. That’s how we work, and we need to move.": "ここでは優先順位はすぐ変わるものです。それがうちのやり方だから、前に進まないと。", "Used the culture as the reason": "文化を理由にした", "True, and useless. It explains nothing about this decision and tells Sam their four months didn’t register.": "事実ではあっても、役に立ちません。この決定について何も説明しておらず、サムの4か月が気にも留められていないと伝わってしまいます。", "So what happened?": "それで、何があったんですか?", "Tue 10:10 AM": "火 10:10", "Asked what the objection was based on": "反対意見の根拠を尋ねた", "The decision’s been made. Let’s focus on what we can control.": "もう決まったことです。自分たちがコントロールできることに集中しましょう。", "Closed the objection": "反対意見を打ち切った", "You’re right, that’s a big miss. Leave it with me. I’ll get this reversed.": "その通りだ、それは大きな見落としです。私に任せてください。この決定を覆してみせます。", "Really? That would be amazing.": "本当ですか?そうなったら最高です。", "Promised a reversal you don’t control": "自分ではどうにもできない撤回を約束した", "I hear you. That must be really frustrating.": "わかるよ。本当にもどかしいよね。", "It is. But that wasn’t really my question.": "そうなんです。でも、私が聞いたのはそういうことではなくて。", "Empathized without asking": "質問せずに共感だけした", "Acknowledging the feeling matters, but Sam asked a business question. Responding only to the emotion can feel like being managed.": "気持ちを受け止めることは大切ですが、サムはビジネス上の質問をしていました。感情にだけ応えると、うまく扱われているように感じさせてしまいます。", "Tue 10:18 AM": "火 10:18", "Fine. What do you need me to do?": "わかりました。私は何をすればいいですか?", "Before we get to tasks, please tell me your thoughts on all of this. What is the impact on you and your work?": "タスクの話をする前に、今回のことについてあなたの考えを聞かせてください。あなた自身とあなたの仕事にどんな影響がありますか?", "Didn’t take “fine” at face value": "「わかりました」を額面通りに受け取らなかった", "“Fine” after a loss rarely means fine. A direct, private question gave Sam room to say what was really going on.": "何かを失った後の「わかりました」が本当に大丈夫という意味であることはまれです。直接、個別に尋ねたことで、サムは本当のことを話す余地を得ました。", "Great, thanks. Start on the login security work on Monday.": "よかった、ありがとう。月曜日からログインセキュリティの作業を始めてください。", "Took “fine” at face value": "「わかりました」を額面通りに受け取った", "You got compliance. You didn’t learn how this was really affecting Sam.": "従ってはもらえました。でも、これが実際にサムにどう影響しているのかはわかりませんでした。", "Thanks for being such a team player about this.": "今回のことで、こんなに協力的でいてくれてありがとう。", "Praised the silence": "沈黙を褒めた", "Sam hasn’t agreed to anything. Praising compliance tells them disagreement isn’t welcome.": "サムは何にも同意していません。従ったことを褒めると、反対意見は歓迎されないと伝わってしまいます。", "Can I be honest? This was the main thing in my promotion case this cycle. Now I feel like I’ve got nothing to show for the year.": "正直に言ってもいいですか?これは今期の昇進ケースの中心でした。今は、この1年で見せられるものが何もないように感じています。", "Thank you for telling me. That’s a real loss, and I didn’t know. What would help you most right now?": "話してくれてありがとう。それは本当に大きな損失だし、知りませんでした。今、何がいちばん助けになりますか?", "Knowing the work still counts for something, I guess.": "この仕事にもまだ意味があるとわかること、ですかね。", "Acknowledged it and asked what would help": "受け止めて、何が助けになるかを尋ねた", "You took in what Sam risked telling you and asked rather than assumed what they needed.": "サムが勇気を出して話したことを受け止め、何が必要かを決めつけずに尋ねました。", "Promotions are about more than one project. You’ll be fine.": "昇進は一つのプロジェクトだけで決まるものじゃないよ。大丈夫。", "Reassured too quickly": "すぐに安心させようとした", "Kind intent, but it dismisses what Sam just risked telling you.": "善意からでも、サムが勇気を出して話したことを軽く扱ってしまいます。", "Let’s keep promotion out of this conversation and talk about it separately.": "昇進の話はこの場では置いておいて、別に話しましょう。", "Shut the door on the real issue": "本当の問題に蓋をした", "Sam told you what’s really at stake. Separating the topics leaves the biggest worry unaddressed.": "サムは本当に何がかかっているのかを話してくれました。話題を切り離すと、いちばん大きな心配が手つかずのまま残ります。", "Tue 10:24 AM": "火 10:24", "The rest of the team heard from Priya before either of us said anything. People have been messaging me all morning.": "私たちが何か言う前に、チームの他のメンバーはプリヤから聞いていました。朝からずっとメッセージが来ています。", "How is the team taking it? What are they most worried about?": "チームはどう受け止めていますか?いちばん心配しているのは何ですか?", "After last year’s reorgs, they think this is the start of another one. Two of them asked me if their roles are safe.": "去年の組織変更があったので、また組織変更が始まるんじゃないかと思っています。二人から、自分のポジションは大丈夫かと聞かれました。", "Asked what the team is worried about": "チームが何を心配しているかを尋ねた", "You found out the real concern isn’t this project. It’s job security after a year of reorganizations.": "本当の懸念はこのプロジェクトではなく、組織変更が続いた1年を経た雇用の不安だとわかりました。", "Shall we tell them together this afternoon? You lead the work, so I’d like you to say what happens to it, and I’ll explain the why.": "今日の午後、一緒にチームに伝えませんか?あなたがこの仕事をリードしてきたので、仕事がどうなるかはあなたから話してほしい。理由は私が説明します。", "Yes. I’d like that.": "はい。ぜひそうしたいです。", "Let Sam speak for their own work": "サムに自分の仕事について話してもらった", "The team hears it from the person who led it, with you standing behind the decision. You still don’t know what the team is worried about.": "チームは、その仕事をリードした本人から聞き、あなたは決定を支える立場に立ちます。ただ、チームが何を心配しているかはまだわかっていません。", "I’ll post an update in the channel today to set the record straight.": "今日中にチャンネルで状況を正しく伝えるアップデートを投稿します。", "Spoke for Sam’s work without Sam": "サム抜きでサムの仕事について話した", "Clear and quick, but Sam’s four months get summarized by someone else, and you don’t find out what people are worried about.": "明確で素早いですが、サムの4か月が他の人の言葉でまとめられてしまい、みんなが何を心配しているかもわかりません。", "They’ll be fine. It’s a temporary change.": "みんな大丈夫ですよ。一時的な変更ですから。", "I hope so.": "そうだといいんですが。", "Assumed you knew how the team felt": "チームの気持ちはわかっていると思い込んだ", "You answered a question nobody asked and missed the one people were actually asking.": "誰も聞いていない質問に答え、みんなが本当に気にしていた質問を見逃しました。", "Tue 10:30 AM": "火 10:30", "Ok. Anything else?": "わかりました。他に何かありますか?", "One more question. If it were up to you, what would you do with the migration before we switch?": "もう一つだけ。もしあなたが決められるとしたら、切り替える前に移行をどうしますか?", "Honestly? The first phase, moving our highest-risk systems onto the new platform, is nearly done. Two more weeks and it’s live. Then we switch.": "正直に言うと?第1フェーズ、つまり最もリスクの高いシステムを新しいプラットフォームに移す作業はほぼ終わっています。あと2週間で本番稼働できます。それから切り替えます。", "You take Sam’s proposal to your VP, with Sam. The VP agrees to two weeks.": "あなたはサムと一緒に、サムの提案をVPに持っていきます。VPは2週間を認めます。", "Asked what they would do": "本人ならどうするかを尋ねた", "The person closest to the work often has the best option. You only find it if you ask.": "仕事に最も近い人が、最良の選択肢を持っていることはよくあります。それは尋ねたときにだけ見つかります。", "No, I think we’ve covered it. Thanks for being so professional about this.": "いや、もう話すべきことは話せたと思う。こんなにプロフェッショナルに対応してくれてありがとう。", "Closed without asking for ideas": "アイデアを尋ねずに締めくくった", "Polite, but the conversation ends on your agenda, not Sam’s.": "丁寧ですが、会話はサムではなく、あなたの議題で終わっています。", "Let’s check in again Thursday. I’d like to hear how you’re feeling after a couple of days.": "木曜日にもう一度話しましょう。2日ほど経って、どう感じているか聞かせてほしい。", "Ok. Thanks.": "わかりました。ありがとうございます。", "Committed to follow up": "フォローアップを約束した", "Respectful: you’re not treating one conversation as the end of it. One more question today might have surfaced something useful.": "一度の会話で終わりにしない、敬意ある対応です。今日もう一つ質問していれば、役に立つことが見つかったかもしれません。", "Let me know if anything else comes up.": "他に何かあったら教えてください。", "Will do.": "そうします。", "Left it to Sam to raise things": "話を持ち出すのをサムに任せた", "An open door is good, but after a loss, most people won’t walk through it unprompted.": "扉を開いておくのは良いことですが、何かを失った後、ほとんどの人は促されなければ自分からその扉をくぐりません。", "You asked the VP to reverse the decision. The answer was no.": "あなたはVPに決定の撤回を求めました。答えはノーでした。", "Any news on getting the monitoring migration back?": "監視の移行を戻してもらう件、何か進展はありましたか?", "The VP said no. I shouldn’t have promised a reversal, and I’m sorry. I’d like to understand what would help most now.": "VPの答えはノーでした。撤回を約束するべきではなかった、申し訳ない。今、何がいちばん助けになるかを理解したいです。", "Ok. Thanks for being straight with me.": "わかりました。正直に話してくれてありがとうございます。", "Owned the broken promise": "破った約束の責任を認めた", "Recovering from an overpromise starts with saying it plainly. It still costs you.": "約束しすぎたことからの立て直しは、それをはっきり認めることから始まります。それでも代償は残ります。", "It’s out of my hands now, unfortunately.": "残念ながら、もう私の手を離れてしまいました。", "Let the promise quietly die": "約束をうやむやにした", "Sam lost the project twice: once to the decision, once to your promise.": "サムはプロジェクトを二度失いました。一度は決定によって、もう一度はあなたの約束によって。", "The 1:1": "1on1", "What do you say?": "何と返しますか?", "Choose your reply": "返信を選んでください", "See how it ended": "結末を見る", "I still think pausing was the wrong call, but thanks for actually listening. The first phase goes live Friday, then I’m all in on login security.": "中断は間違った判断だと今でも思っています。でも、ちゃんと話を聞いてくれてありがとうございます。第1フェーズは金曜日に本番稼働します。その後はログインセキュリティに全力で取り組みます。", "I still think pausing was the wrong call, but thanks for actually listening. I’m in.": "中断は間違った判断だと今でも思っています。でも、ちゃんと話を聞いてくれてありがとうございます。やります。", "Thanks for being straight with me about all this. Started on the login security work.": "今回のことで正直に話してくれてありがとうございます。ログインセキュリティの作業を始めました。", "Thanks for asking about everything. I’m still not sure where I stand, honestly.": "いろいろ聞いてくれてありがとうございます。でも正直、自分がどういう立場にいるのか、まだよくわかりません。", "I wanted you to hear this from me first. I’ve accepted an offer at another company. I’d been talking to them for a while, and the last two weeks made up my mind.": "まず直接お伝えしたくて。他社からのオファーを受けることにしました。しばらく前から話をしていた会社で、この2週間で気持ちが固まりました。", "Friday, 5:12 PM": "金曜日 17:12", "Heard and respected": "聞いてもらえて、尊重された", "Sam still disagrees with the decision, but felt respected and understood. You also found out things that changed what happened next. That’s what Respect and Curiosity do together.": "サムは今も決定には反対していますが、尊重され、理解されたと感じました。そしてあなたは、その後の展開を変えることを知ることができました。それが尊重と好奇心が組み合わさったときの力です。", "Respected, but not understood": "尊重されたが、理解されなかった", "You were honest and owned your part, and Sam trusts you. But you didn’t ask enough to find out what Sam, and the team, were really dealing with.": "あなたは正直で、自分の責任を認め、サムはあなたを信頼しています。でも、サムとチームが本当に何に直面しているのかを知るには、質問が足りませんでした。", "Understood, but not respected": "理解されたが、尊重されなかった", "You asked good questions and learned a lot. But how the news reached Sam, and how you handled the hard moments, left Sam unsure you’re straight with them.": "良い質問をして多くを知ることができました。でも、知らせがサムに届いた経緯や、難しい場面での対応によって、サムはあなたが自分に正直なのか確信を持てずにいます。", "Leaving the company": "会社を去る決断", "Sam felt neither respected nor heard, and has accepted a job at another company. The decision itself isn’t what drove Sam away; the conversation about it was.": "サムは尊重されたとも、話を聞いてもらえたとも感じず、他社のオファーを受けました。サムを遠ざけたのは決定そのものではなく、それについての会話でした。", "Respect and curiosity through the conversation": "会話を通じた尊重と好奇心", "Tell them first, and own how they found out.": "まず本人に伝え、知らせ方の責任を認める。", "Before you explain anything, take responsibility for the way the news reached them.": "何かを説明する前に、知らせが相手に届いた経緯の責任を取りましょう。", "Give the real reason and your own position.": "本当の理由と自分の立場を伝える。", "“Leadership decided,” “it wasn’t final” and “I was overruled” all leave Sam without a straight answer.": "「経営陣が決めた」「まだ決まっていない」「押し切られた」は、どれもサムにまっすぐな答えを返していません。", "Don’t promise what you don’t control.": "自分でコントロールできないことは約束しない。", "An honest “I can’t change it, but here’s what I can do” respects people more than a promise you can’t keep.": "「変えることはできないけれど、自分にできるのはこれです」という正直な言葉のほうが、守れない約束よりも相手を尊重しています。", "Let people speak for their own work.": "自分の仕事については本人に話してもらう。", "When Sam’s project changes, Sam should be part of telling the team.": "サムのプロジェクトが変わるときは、チームに伝える場にサムも加わるべきです。", "Facts first when someone is angry, then ask.": "相手が怒っているときは、まず事実、それから質問。", "Curiosity is the right instinct; timing decides whether it lands as care or avoidance.": "好奇心は正しい直感です。タイミングによって、思いやりと受け取られるか、回避と受け取られるかが決まります。", "Treat the objection as information.": "反対意見を情報として扱う。", "Ask what a pushback is based on before you defend the decision.": "決定を擁護する前に、その反対意見が何に基づいているのかを尋ねましょう。", "“Fine” rarely means fine.": "「わかりました」が大丈夫を意味することはまれ。", "Ask directly and privately how the change affects them, and what the team is worried about.": "この変更が本人にどう影響するのか、チームが何を心配しているのかを、直接、個別に尋ねましょう。", "Ask what they would do.": "本人ならどうするかを尋ねる。", "The person closest to the work often has the best option. You only hear it if you ask.": "仕事に最も近い人が、最良の選択肢を持っていることはよくあります。それは尋ねたときにだけ聞こえてきます。", "Did Sam feel you were honest with them and valued their work?": "サムは、あなたが正直で、自分の仕事を大切にしてくれたと感じたか?", "Did you seek to understand Sam’s view before deciding what to say?": "何を言うかを決める前に、サムの見方を理解しようとしたか?", "The Priority Change: a simulation": "優先順位の変更:シミュレーション", "You lead a security engineering team. Sam, a senior security engineer, has spent four months leading the migration to a new security monitoring platform. It’s three weeks from going live.": "あなたはセキュリティエンジニアリングチームをリードしています。シニアセキュリティエンジニアのサムは、4か月かけて新しいセキュリティ監視プラットフォームへの移行をリードしてきました。本番稼働まであと3週間です。", "Yesterday, after a spike in account takeover attempts, your VP moved your team onto login security work until January. The data behind it is solid, and you agreed in the room. You planned to tell Sam at Thursday’s 1:1. It’s Tuesday morning.": "昨日、アカウント乗っ取りの試みが急増したことを受けて、VPはあなたのチームを1月までログインセキュリティの作業に移しました。その根拠となるデータは確かで、あなたはその場で同意しました。木曜日の1on1でサムに伝えるつもりでした。今は火曜日の朝です。", "This conversation is about two moves: Respect and Curiosity.": "この会話で扱うのは、尊重と好奇心の二つの領域です。", "No timer. Nothing is saved. At the end you’ll see how Sam experienced the conversation and what you found out.": "時間制限はありません。何も保存されません。最後に、サムがこの会話をどう受け止めたか、そしてあなたが何を知ることができたかがわかります。", "Start": "始める", "You": "あなた", "💡 You found out: ": "💡 わかったこと:", "Direct messages": "ダイレクトメッセージ", "Calls": "通話", "1:1 with Sam": "サムとの1on1", "What you’ve found out": "わかったこと", "Live": "ライブ", "Message": "メッセージ", "Msg": "メッセージ", "Later": "後日", "Continue": "次へ", "See how Sam experienced it": "サムがどう受け止めたかを見る", "How it ended": "結末", "Respect": "尊重", "Curiosity": "好奇心", "What you found out": "わかったこと", "Found": "わかった", "Missed": "見逃した", "The conversation, reply by reply": "会話の振り返り(返信ごと)", "What Respect and Curiosity look like here": "この場面での尊重と好奇心", "Try the conversation again": "もう一度会話をやり直す", "Sam": "サム", "Priya": "プリヤ", "I get that login security matters. But stopping now has a cost too. We lose the vendor’s migration support until spring, and the old monitoring system keeps missing alerts every week we wait. Did anyone actually look at that?": "ログインセキュリティが大事なのはわかります。でも、今止めることにもコストがあります。春までベンダーの移行サポートを失うし、待っている間、古い監視システムは毎週アラートを見逃し続けます。誰かそこをちゃんと検討したんですか?", "Probably not in enough detail. Tell me more: how many alerts are we missing, and what would losing the vendor support mean in practice?": "たぶん十分には検討していないと思う。もっと詳しく教えてください。アラートをどれくらい見逃していて、ベンダーのサポートを失うと実際にどうなりますか?", "We missed eleven high-severity alerts last month. Without the vendor, the migration slips by at least four months.": "先月は重大度の高いアラートを11件見逃しました。ベンダーがいなければ、移行は少なくとも4か月遅れます。", "Sam’s pushback was a security argument against a security decision. You dug into it instead of defending, and now have evidence worth taking to your VP.": "サムの反論は、セキュリティ上の決定に対するセキュリティ上の議論でした。あなたは擁護するのではなく掘り下げ、VPに持っていく価値のある根拠を手にしました。", "Efficient, and you never explored the risk Sam raised. Sam learned that pushing back is pointless.": "効率的ではありますが、サムが挙げたリスクを一度も掘り下げませんでした。サムは、反論しても無駄だと学びました。", "It feels supportive today, but it isn’t honest. If the VP says no, Sam loses the project twice. You also didn’t dig into the evidence Sam raised.": "今日は支えになっているように感じられますが、正直ではありません。VPがノーと言えば、サムはプロジェクトを二度失います。サムが挙げた根拠も掘り下げませんでした。", "How the team is really feeling": "チームが本当はどう感じているか", "The team has been quietly unhappy for months, with constant reprioritizing and repeated reorganizations, and nobody says it in meetings. This pause will demotivate them further.": "チームは何か月も前から、絶え間ない優先順位の変更と度重なる組織変更に静かに不満を抱えていて、誰も会議ではそれを口にしません。今回の中断で、さらにやる気を失うでしょう。", "Honestly? People have been quietly unhappy for a while. Constant reprioritizing, three reorgs in a year. Nobody says it in meetings. This is going to hit them hard.": "正直に言うと?みんな、しばらく前から静かに不満を抱えています。優先順位はしょっちゅう変わるし、1年で3回も組織変更がありました。誰も会議では言いません。今回のことは、みんなにかなりこたえると思います。", "Asked how the team is really feeling": "チームが本当はどう感じているかを尋ねた", "Sam told you something nobody says in meetings: the team has been quietly unhappy for months, and this will demotivate them further. Sam only told you because the trust was there.": "サムは、誰も会議では言わないことを教えてくれました。チームは何か月も静かに不満を抱えていて、今回のことでさらにやる気を失うだろう、と。サムが話してくれたのは、信頼があったからです。", "They’re a bit surprised. They’ll be ok.": "少し驚いています。大丈夫だと思います。", "Asked, but Sam didn’t feel safe to answer": "尋ねたが、サムは安心して答えられなかった", "The right question, but Sam didn’t trust you enough yet to tell the truth about the team. The answer you got was the safe one.": "正しい質問でしたが、サムはまだチームの本当の状況を話せるほどあなたを信頼していませんでした。返ってきたのは無難な答えです。", " The decision isn’t yours to reverse, but how Sam experiences it is, and so is how much you find out. Sam knows three things you don’t. Whether you learn them depends on what you ask, and on whether Sam trusts you enough to answer.": " 決定を覆すのはあなたの役割ではありません。でも、サムがそれをどう受け止めるか、そしてあなたがどれだけのことを知ることができるかは、あなた次第です。サムは、あなたが知らないことを三つ知っています。それを知ることができるかどうかは、あなたが何を尋ねるか、そしてサムが答えられるほどあなたを信頼しているかにかかっています。", "Sam knew three things you didn’t. Each one was available, if you asked and Sam trusted you enough to answer.": "サムは、あなたが知らないことを三つ知っていました。どれも、あなたが尋ね、サムが答えられるほどあなたを信頼していれば、知ることができました。"};
+let lang = "en";
+function detectLang(){ const n=(navigator.language||"").toLowerCase(); return n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":"en"; }
+try{ const sv = localStorage.getItem("pc-lang"); lang = ["en","ko","ja"].includes(sv) ? sv : detectLang(); }catch(e){ lang = detectLang(); }
+const L = s => (lang==="ko" && KO[s]!==undefined) ? KO[s] : (lang==="ja" && JA[s]!==undefined) ? JA[s] : s;
+let view = "intro", curSc = null, pending = null, curEnd = null;
+const PEOPLE = {
+  sam:{name:"Sam", role:"Senior Security Engineer, leads the monitoring platform migration", init:"S", color:"var(--sam)"},
+  priya:{name:"Priya", role:"Security engineer on your team", init:"P", color:"var(--other)"},
+  vp:{name:"Your VP", role:"Made the priority call", init:"VP", color:"var(--vp)"}
+};
+const STAGES = ["Tue 8:47 AM","Tue 10:00 1:1","Two weeks later"];
+const FACTS = {
+  promo:{label:"Sam’s personal stake", text:"This project was the center of Sam’s promotion case this cycle."},
+  team:{label:"How the team is really feeling", text:"The team has been quietly unhappy for months, with constant reprioritizing and repeated reorganizations, and nobody says it in meetings. This pause will demotivate them further."},
+  idea:{label:"Sam’s idea", text:"The first phase, moving the highest-risk systems onto the new platform, is nearly finished. With two more weeks it could go live before the team switches."}
+};
+const S = {r:50, c:40, flags:{}, found:{}, history:[], traj:[{x:"Start", r:50, c:40}]};
+const clamp = x=>Math.max(0,Math.min(100,x));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+const SCENES = {
+  open: ()=>({ stage:0, head:"Direct message", time:"Tue 8:47 AM",
+    msgs:[
+      {from:"note", text:"Yesterday afternoon, after a spike in account takeover attempts, your VP moved your team onto login security work until January. You agreed in the room, and planned to tell Sam at Thursday’s 1:1."},
+      {from:"sam", text:"Is it true the monitoring platform migration is being paused? Priya mentioned it in the team channel this morning. I’d have liked to hear it from you."}],
+    options:[
+      {text:"Yes, it’s true, and I’m sorry you heard it that way. That’s on me; I should have called you yesterday. Can we talk at 10? I’ll move things.", eff:{r:12,c:0}, reply:[{from:"sam",text:"Ok. 10 works."}],
+       move:"Respect", label:"Told the truth and owned how they found out", note:"Sam found out the worst way. Owning that before explaining anything stops the conversation starting with a second grievance."},
+      {text:"Let’s talk properly in our 1:1 on Thursday. I’ll explain everything then.", eff:{r:-10,c:-5}, reply:[{from:"sam",text:"Ok."},{from:"note",text:"Sam moves the 1:1 to today at 10 anyway."}],
+       move:"Respect", label:"Made them wait", note:"Two days of silence after finding out second-hand. Sam pulled the conversation forward themselves."},
+      {text:"Nothing’s final yet. Let’s not get ahead of ourselves. Can we talk at 10?", eff:{r:0,c:0}, set:{halfTruth:true}, reply:[{from:"sam",text:"Ok, good to know. Priya sounded pretty sure."}],
+       move:"Respect", label:"Said it wasn’t final when it was", note:"It feels kind in the moment. When Sam learns it was decided yesterday, every later reassurance is discounted."},
+      {text:"Yes. Before we talk, what have you heard so far, and from whom?", eff:{r:-3,c:5}, reply:[{from:"sam",text:"Just Priya’s message. I’d rather hear it from you, though."},{from:"note",text:"You agree to talk at 10."}],
+       move:"Curiosity", label:"Asked questions before acknowledging", note:"A fair question, asked at the wrong moment. Sam wanted the truth and an acknowledgment first."}
+    ]}),
+  halfTruth: ()=>({ stage:1, head:"1:1 video call", time:"Tue 10:00 AM", call:true,
+    msgs:[{from:"sam", text:"Before we start: I checked. It was decided yesterday afternoon. Why did you tell me it wasn’t final?"}],
+    options:[
+      {text:"You’re right. It was decided, and I said that because I didn’t want to have this conversation over chat. That was wrong. Let me tell you everything now.", eff:{r:6,c:0}, reply:[{from:"sam",text:"Ok. Go on."}],
+       move:"Respect", label:"Owned the half-truth", note:"You can’t undo it, but naming it plainly stops it poisoning the rest of the conversation."},
+      {text:"It wasn’t final in every detail. Some things are still open.", eff:{r:-15,c:0}, reply:[{from:"sam",text:"Right."}],
+       move:"Respect", label:"Defended the half-truth", note:"Technically defensible, and Sam knows it. Sam will now check everything you say."},
+      {text:"Let’s focus on what happens next.", eff:{r:-10,c:-5}, reply:[{from:"sam",text:"Fine."}],
+       move:"Respect", label:"Moved past it", note:"Skipping the question doesn’t make it go away; it just makes it unspoken."}
+    ]}),
+  why: ()=>{
+    const angry = S.r < 48;
+    return { stage:1, head:"1:1 video call", time:"Tue 10:00 AM", call:true,
+    msgs:[{from:"sam", text: angry ? "Four months of work. We were three weeks from go-live, and I find out from a channel thread. What actually happened?" : "Ok. Help me understand what happened. We were three weeks from go-live."}],
+    options:[
+      {text:"Account takeover attempts doubled last month, and several customer accounts were compromised. Leadership pulled two teams onto hardening login security until January, including ours. I agreed in the room without checking with you first. I think it’s the right call, and I know it’s a real loss for this project.", eff:{r:12,c:0}, reply:[{from:"sam",text:"Ok. I didn’t know the account takeover numbers were that bad."}],
+       move:"Respect", label:"Gave the real reason and your own position", note:"Sam got the actual business reason, where you stand, and an acknowledgment of the cost, without defensiveness."},
+      {text:"Between us, I pushed back hard, but I was overruled.", eff:{r:-5,c:0}, reply:[{from:"sam",text:"Then why are we doing it?"}],
+       move:"Respect", label:"Sided with Sam against the decision", note:"It feels like loyalty, but it isn’t straight with Sam about where you stand, and leaves the decision with no owner Sam can reason with."},
+      angry
+        ? {text:"Before I go through the details, please tell me your thoughts on all of this. What is the impact on you and your work?", eff:{r:-5,c:3}, next:"whyAgain", reply:[{from:"sam",text:"Honestly, I’d rather know what happened first."}],
+           move:"Curiosity", label:"Asked about feelings before giving facts", note:"Curiosity is right, but timing matters. When someone is angry about how they found out, they usually need the facts first."}
+        : {text:"Before I go through the details, please tell me your thoughts on all of this. What is the impact on you and your work?", eff:{r:4,c:10}, next:"whyAgain", reply:[{from:"sam",text:"Honestly? Gutted. But I’d like to understand the why first."}],
+           move:"Curiosity", label:"Checked in before explaining", note:"Sam was calm enough to take the question. It opened the door, and Sam told you what they needed next."},
+      {text:"Priorities change fast here. That’s how we work, and we need to move.", eff:{r:-12,c:-5}, reply:[{from:"sam",text:"Right."}],
+       move:"Respect", label:"Used the culture as the reason", note:"True, and useless. It explains nothing about this decision and tells Sam their four months didn’t register."}
+    ]};
+  },
+  whyAgain: ()=>{ const sc = SCENES.why(); sc.msgs = [{from:"sam", text:"So what happened?"}]; sc.options = sc.options.filter(o=>!o.next); return sc; },
+  objection: ()=>({ stage:1, head:"1:1 video call", time:"Tue 10:10 AM", call:true,
+    msgs:[{from:"sam", text:"I get that login security matters. But stopping now has a cost too. We lose the vendor’s migration support until spring, and the old monitoring system keeps missing alerts every week we wait. Did anyone actually look at that?"}],
+    options:[
+      {text:"Probably not in enough detail. Tell me more: how many alerts are we missing, and what would losing the vendor support mean in practice?", eff:{r:6,c:12}, reply:[{from:"sam",text:"We missed eleven high-severity alerts last month. Without the vendor, the migration slips by at least four months."}],
+       move:"Curiosity", label:"Asked what the objection was based on", note:"Sam’s pushback was a security argument against a security decision. You dug into it instead of defending, and now have evidence worth taking to your VP."},
+      {text:"The decision’s been made. Let’s focus on what we can control.", eff:{r:-6,c:-10}, reply:[{from:"sam",text:"Ok."}],
+       move:"Curiosity", label:"Closed the objection", note:"Efficient, and you never explored the risk Sam raised. Sam learned that pushing back is pointless."},
+      {text:"You’re right, that’s a big miss. Leave it with me. I’ll get this reversed.", eff:{r:-4,c:-5}, set:{overpromise:true}, reply:[{from:"sam",text:"Really? That would be amazing."}],
+       move:"Respect", label:"Promised a reversal you don’t control", note:"It feels supportive today, but it isn’t honest. If the VP says no, Sam loses the project twice. You also didn’t dig into the evidence Sam raised."},
+      {text:"I hear you. That must be really frustrating.", eff:{r:3,c:-3}, reply:[{from:"sam",text:"It is. But that wasn’t really my question."}],
+       move:"Curiosity", label:"Empathized without asking", note:"Acknowledging the feeling matters, but Sam asked a business question. Responding only to the emotion can feel like being managed."}
+    ]}),
+  stake: ()=> S.c >= 50 ? SCENES.stakeOpen() : ({ stage:1, head:"1:1 video call", time:"Tue 10:18 AM", call:true,
+    msgs:[{from:"sam", text:"Fine. What do you need me to do?"}],
+    options:[
+      {text:"Before we get to tasks, please tell me your thoughts on all of this. What is the impact on you and your work?", eff:{r:4,c:12}, next:"stakeOpen", reply:[],
+       move:"Curiosity", label:"Didn’t take “fine” at face value", note:"“Fine” after a loss rarely means fine. A direct, private question gave Sam room to say what was really going on."},
+      {text:"Great, thanks. Start on the login security work on Monday.", eff:{r:-4,c:-8}, reply:[{from:"sam",text:"Ok."}],
+       move:"Curiosity", label:"Took “fine” at face value", note:"You got compliance. You didn’t learn how this was really affecting Sam."},
+      {text:"Thanks for being such a team player about this.", eff:{r:-8,c:-6}, reply:[{from:"sam",text:"Sure."}],
+       move:"Respect", label:"Praised the silence", note:"Sam hasn’t agreed to anything. Praising compliance tells them disagreement isn’t welcome."}
+    ]}),
+  stakeOpen: ()=>({ stage:1, head:"1:1 video call", time:"Tue 10:18 AM", call:true,
+    msgs:[{from:"sam", text:"Can I be honest? This was the main thing in my promotion case this cycle. Now I feel like I’ve got nothing to show for the year."}],
+    options:[
+      {text:"Thank you for telling me. That’s a real loss, and I didn’t know. What would help you most right now?", eff:{r:8,c:10}, found:"promo", reply:[{from:"sam",text:"Knowing the work still counts for something, I guess."}],
+       move:"Curiosity", label:"Acknowledged it and asked what would help", note:"You took in what Sam risked telling you and asked rather than assumed what they needed."},
+      {text:"Promotions are about more than one project. You’ll be fine.", eff:{r:-8,c:-6}, found:"promo", reply:[{from:"sam",text:"Ok."}],
+       move:"Respect", label:"Reassured too quickly", note:"Kind intent, but it dismisses what Sam just risked telling you."},
+      {text:"Let’s keep promotion out of this conversation and talk about it separately.", eff:{r:-10,c:-8}, found:"promo", reply:[{from:"sam",text:"Sure."}],
+       move:"Respect", label:"Shut the door on the real issue", note:"Sam told you what’s really at stake. Separating the topics leaves the biggest worry unaddressed."}
+    ]}),
+  team: ()=>({ stage:1, head:"1:1 video call", time:"Tue 10:24 AM", call:true,
+    msgs:[{from:"sam", text:"The rest of the team heard from Priya before either of us said anything. People have been messaging me all morning."}],
+    options:[
+      S.r >= 55
+        ? {text:"How is the team taking it? What are they most worried about?", eff:{r:4,c:12}, found:"team", reply:[{from:"sam",text:"Honestly? People have been quietly unhappy for a while. Constant reprioritizing, three reorgs in a year. Nobody says it in meetings. This is going to hit them hard."}],
+           move:"Curiosity", label:"Asked how the team is really feeling", note:"Sam told you something nobody says in meetings: the team has been quietly unhappy for months, and this will demotivate them further. Sam only told you because the trust was there."}
+        : {text:"How is the team taking it? What are they most worried about?", eff:{r:0,c:6}, reply:[{from:"sam",text:"They’re a bit surprised. They’ll be ok."}],
+           move:"Curiosity", label:"Asked, but Sam didn’t feel safe to answer", note:"The right question, but Sam didn’t trust you enough yet to tell the truth about the team. The answer you got was the safe one."},
+      {text:"Shall we tell them together this afternoon? You lead the work, so I’d like you to say what happens to it, and I’ll explain the why.", eff:{r:10,c:2}, reply:[{from:"sam",text:"Yes. I’d like that."}],
+       move:"Respect", label:"Let Sam speak for their own work", note:"The team hears it from the person who led it, with you standing behind the decision. You still don’t know what the team is worried about."},
+      {text:"I’ll post an update in the channel today to set the record straight.", eff:{r:-3,c:-3}, reply:[{from:"sam",text:"Ok."}],
+       move:"Respect", label:"Spoke for Sam’s work without Sam", note:"Clear and quick, but Sam’s four months get summarized by someone else, and you don’t find out what people are worried about."},
+      {text:"They’ll be fine. It’s a temporary change.", eff:{r:-8,c:-8}, reply:[{from:"sam",text:"I hope so."}],
+       move:"Curiosity", label:"Assumed you knew how the team felt", note:"You answered a question nobody asked and missed the one people were actually asking."}
+    ]}),
+  close: ()=>({ stage:1, head:"1:1 video call", time:"Tue 10:30 AM", call:true,
+    msgs:[{from:"sam", text:"Ok. Anything else?"}],
+    options:[
+      {text:"One more question. If it were up to you, what would you do with the migration before we switch?", eff:{r:4,c:12}, found:"idea", reply:[{from:"sam",text:"Honestly? The first phase, moving our highest-risk systems onto the new platform, is nearly done. Two more weeks and it’s live. Then we switch."},{from:"note",text:"You take Sam’s proposal to your VP, with Sam. The VP agrees to two weeks."}],
+       move:"Curiosity", label:"Asked what they would do", note:"The person closest to the work often has the best option. You only find it if you ask."},
+      {text:"No, I think we’ve covered it. Thanks for being so professional about this.", eff:{r:-3,c:-6}, reply:[{from:"sam",text:"Sure."}],
+       move:"Curiosity", label:"Closed without asking for ideas", note:"Polite, but the conversation ends on your agenda, not Sam’s."},
+      {text:"Let’s check in again Thursday. I’d like to hear how you’re feeling after a couple of days.", eff:{r:6,c:4}, reply:[{from:"sam",text:"Ok. Thanks."}],
+       move:"Respect", label:"Committed to follow up", note:"Respectful: you’re not treating one conversation as the end of it. One more question today might have surfaced something useful."},
+      {text:"Let me know if anything else comes up.", eff:{r:0,c:-4}, reply:[{from:"sam",text:"Will do."}],
+       move:"Curiosity", label:"Left it to Sam to raise things", note:"An open door is good, but after a loss, most people won’t walk through it unprompted."}
+    ]}),
+  later: ()=>{
+    if(!S.flags.overpromise) return null;
+    return { stage:2, head:"Direct message", time:"Two weeks later",
+      msgs:[{from:"note", text:"You asked the VP to reverse the decision. The answer was no."},{from:"sam", text:"Any news on getting the monitoring migration back?"}],
+      options:[
+        {text:"The VP said no. I shouldn’t have promised a reversal, and I’m sorry. I’d like to understand what would help most now.", eff:{r:6,c:4}, reply:[{from:"sam",text:"Ok. Thanks for being straight with me."}],
+         move:"Respect", label:"Owned the broken promise", note:"Recovering from an overpromise starts with saying it plainly. It still costs you."},
+        {text:"It’s out of my hands now, unfortunately.", eff:{r:-15,c:-5}, reply:[{from:"sam",text:"Right."}],
+         move:"Respect", label:"Let the promise quietly die", note:"Sam lost the project twice: once to the decision, once to your promise."}
+      ]};
+  }
+};
+const ORDER = ["open","why","objection","stake","team","close","later"];
+
+let queue = ORDER.slice(), feed = [], busy = false, lastStage = -1, activeKey = null, nextMore = true;
+const app = document.getElementById("app"), weekEl = document.getElementById("week");
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r=>setTimeout(r, reduce ? 0 : ms));
+function stageBar(i){ weekEl.hidden = i==null; if(i==null) return; weekEl.innerHTML = ["Message","The 1:1","Two weeks later"].map((d,k)=>`<i class="${k===i?"on":(k<i?"done":"")}">${esc(L(d))}</i>`).join(""); }
+
+function intro(){
+  view = "intro"; stageBar(null);
+  app.innerHTML = `<div class="sim-hero"><div class="kick"><i></i>${esc(L("Practice simulation"))}</div>
+    <h1>${esc(L("The Priority Change"))}</h1>
+    <div class="moves"><span><i style="background:var(--m-r)"></i>${esc(L("Respect"))}</span><span><i style="background:var(--m-c)"></i>${esc(L("Curiosity"))}</span></div>
+    <p class="fict">${esc(L("This is a practice simulation. The people and the situation are fictional, and nothing you choose is recorded."))}</p></div><div class="col">
+    <p>${esc(L("You lead a security engineering team. Sam, a senior security engineer, has spent four months leading the migration to a new security monitoring platform. It’s three weeks from going live."))}</p>
+    <p>${esc(L("Yesterday, after a spike in account takeover attempts, your VP moved your team onto login security work until January. The data behind it is solid, and you agreed in the room. You planned to tell Sam at Thursday’s 1:1. It’s Tuesday morning."))}</p>
+    <div class="cast">${["sam","priya","vp"].map(k=>{const P=PEOPLE[k]; return `<div class="person"><div class="av" style="background:${P.color}">${P.init}</div><div><b>${esc(L(P.name))}</b><span>${esc(L(P.role))}</span></div></div>`;}).join("")}</div>
+    <div class="rules"><p><b>${esc(L("This conversation is about two moves: Respect and Curiosity."))}</b>${esc(L(" The decision isn’t yours to reverse, but how Sam experiences it is, and so is how much you find out. Sam knows three things you don’t. Whether you learn them depends on what you ask, and on whether Sam trusts you enough to answer."))}</p><p class="muted small">${esc(L("No timer. Nothing is saved. At the end you’ll see how Sam experienced the conversation and what you found out."))}</p></div>
+    <div class="actions"><button class="btn" id="start">${esc(L("Start"))}</button></div></div>`;
+  document.getElementById("start").onclick = ()=>renderScene();
+}
+function msgHTML(m){
+  if(m.from==="me") return `<div class="msg me"><div><div class="who">${esc(L("You"))}</div><div class="bubble">${esc(L(m.text))}</div></div></div>`;
+  if(m.from==="action") return `<div class="action">${esc(L(m.text))}</div>`;
+  if(m.from==="sys") return `<div class="sys">${esc(L(m.text))}</div>`;
+  if(m.from==="note") return `<div class="note">${esc(L(m.text))}</div>`;
+  if(m.from==="found") return `<div class="sys">${esc(L("💡 You found out: "))}${esc(L(m.text))}</div>`;
+  if(m.from==="day") return `<div class="daysep">${esc(L(m.text))}</div>`;
+  if(m.from==="typing"){ const P=PEOPLE[m.who]; return `<div class="msg"><div class="av" style="background:${P.color}">${P.init}</div><div><div class="typing" aria-label="typing"><i></i><i></i><i></i></div></div></div>`; }
+  const P = PEOPLE[m.from];
+  return `<div class="msg"><div class="av" style="background:${P.color}">${P.init}</div><div><div class="who">${esc(L(P.name))}</div><div class="bubble">${esc(L(m.text))}</div></div></div>`;
+}
+function shell(sc){
+  const n = Object.keys(S.found).length;
+  app.innerHTML = `<div class="app">
+    <aside class="side"><h4>${esc(L("Direct messages"))}</h4><div class="ch ${sc.head==="Direct message"?"on":""}"><span class="dot"></span>${esc(L("Sam"))}</div><h4>${esc(L("Calls"))}</h4><div class="ch ${sc.head==="1:1 video call"?"on":""}">${esc(L("1:1 with Sam"))}</div><h4>${esc(L("What you’ve found out"))}</h4><div class="ch" id="foundCount">${fcount(n)}</div></aside>
+    <section class="main"><div class="mhead"><b>${esc(sc.head==="Direct message"?L("Sam"):L(sc.head))}</b>${sc.call?`<span class="call"><i></i>${esc(L("Live"))}</span>`:""}<span class="when">${esc(L(sc.time))}</span></div>
+      <div class="feed" id="feed"></div><div class="compose" id="compose"></div></section></div>`;
+}
+function refresh(){ const f = document.getElementById("feed"); if(f){ f.innerHTML = feed.map(msgHTML).join(""); const c = document.getElementById("compose"); (c||f).scrollIntoView({block:"end", behavior: reduce?"auto":"smooth"}); } const fc = document.getElementById("foundCount"); if(fc) fc.textContent = fcount(Object.keys(S.found).length); }
+function fcount(n){ return (lang==="ko" || lang==="ja") ? `${n}/3` : `${n} of 3`; }
+
+async function renderScene(){
+  let id, sc = null;
+  while(queue.length && !sc){ id = queue.shift(); if(id==="why" && S.flags.halfTruth && !S.flags.htDone){ S.flags.htDone = true; queue.unshift("why"); id = "halfTruth"; } sc = SCENES[id](); }
+  if(!sc) return closing();
+  sc.options = shuffle(sc.options);
+  view = "scene"; curSc = sc; pending = null;
+  stageBar(sc.stage);
+  if(sc.stage!==lastStage){ feed = []; feed.push({from:"day", text:STAGES[sc.stage]}); lastStage = sc.stage; }
+  shell(sc); refresh();
+  for(const m of sc.msgs){
+    if(PEOPLE[m.from]){ feed.push({from:"typing", who:m.from}); refresh(); await wait(700); feed.pop(); }
+    feed.push(m); refresh(); await wait(250);
+  }
+  showChoices(sc);
+}
+function showChoices(sc){
+  const c = document.getElementById("compose");
+  pending = "choices";
+  c.innerHTML = `<div class="lbl">${esc(L(sc.call?"What do you say?":"Choose your reply"))}</div><div class="choices">${sc.options.map((o,i)=>`<button class="choice" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(L(o.text))}</span></button>`).join("")}</div>`;
+  const onKey = e=>{ const n = parseInt(e.key,10); if(n>=1 && n<=sc.options.length) pick(n-1); };
+  const pick = async i=>{
+    if(busy) return; busy = true; pending = null; document.removeEventListener("keydown", onKey); activeKey = null;
+    const o = sc.options[i];
+    c.innerHTML = "";
+    feed.push({from:"me", text:o.text}); refresh();
+    const k = n => n>0 ? Math.round(n*0.8) : n, eff = {r:k(o.eff.r||0), c:k(o.eff.c||0)};
+    S.r = clamp(S.r + eff.r); S.c = clamp(S.c + eff.c);
+    Object.assign(S.flags, o.set||{});
+    S.history.push({stage:STAGES[sc.stage], move:o.move, label:o.label, note:o.note, eff});
+    S.traj.push({x:["Msg","1:1","Later"][sc.stage], r:S.r, c:S.c});
+    for(const r of o.reply){
+      await wait(450);
+      if(PEOPLE[r.from]){ feed.push({from:"typing", who:r.from}); refresh(); await wait(900); feed.pop(); }
+      feed.push(r); refresh();
+    }
+    if(o.found && !S.found[o.found]){ S.found[o.found] = true; await wait(300); feed.push({from:"found", text:FACTS[o.found].label}); refresh(); }
+    if(o.next) queue.unshift(o.next);
+    await wait(350);
+    busy = false;
+    const more = queue.some(q=> q!=="later" || SCENES.later());
+    nextMore = more; pending = "next"; showNext(c);
+  };
+  if(activeKey) document.removeEventListener("keydown", activeKey);
+  activeKey = onKey; document.addEventListener("keydown", onKey);
+  c.querySelectorAll(".choice").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+
+function showNext(c){ c = c || document.getElementById("compose"); if(!c) return; c.innerHTML = `<div class="actions" style="margin:0"><button class="btn" id="nx">${esc(L(nextMore?"Continue":"See how it ended"))}</button></div>`; const nx = document.getElementById("nx"); nx.onclick = ()=>{ pending = null; nextMore ? renderScene() : closing(); }; nx.focus({preventScroll:true}); }
+function endingKey(){ const hiR = S.r>=60, hiC = S.c>=55; return hiR&&hiC ? "both" : hiR ? "respect" : hiC ? "curious" : "neither"; }
+async function closing(){
+  stageBar(2);
+  const end = endingKey();
+  const text = {
+    both: S.found.idea ? "I still think pausing was the wrong call, but thanks for actually listening. The first phase goes live Friday, then I’m all in on login security." : "I still think pausing was the wrong call, but thanks for actually listening. I’m in.",
+    respect:"Thanks for being straight with me about all this. Started on the login security work.",
+    curious:"Thanks for asking about everything. I’m still not sure where I stand, honestly.",
+    neither:"I wanted you to hear this from me first. I’ve accepted an offer at another company. I’d been talking to them for a while, and the last two weeks made up my mind."
+  }[end];
+  view = "closing"; curEnd = end; curSc = {head:"Direct message", time:"Friday, 5:12 PM"}; pending = null;
+  lastStage = 2; feed = [{from:"day", text:"Two weeks later"}];
+  shell({head:"Direct message", time:"Friday, 5:12 PM"}); refresh();
+  feed.push({from:"typing", who:"sam"}); refresh(); await wait(1000); feed.pop();
+  feed.push({from:"sam", text}); refresh();
+  await wait(400);
+  pending = "db"; showDb();
+}
+
+function showDb(){ const c = document.getElementById("compose"); if(!c) return; c.innerHTML = `<div class="actions" style="margin:0"><button class="btn" id="db">${esc(L("See how Sam experienced it"))}</button></div>`; document.getElementById("db").onclick = ()=>finale(curEnd); }
+function finale(end){
+  view = "finale"; curEnd = end;
+  stageBar(null);
+  const E = {
+    both:{tag:"Heard and respected", text:"Sam still disagrees with the decision, but felt respected and understood. You also found out things that changed what happened next. That’s what Respect and Curiosity do together."},
+    respect:{tag:"Respected, but not understood", text:"You were honest and owned your part, and Sam trusts you. But you didn’t ask enough to find out what Sam, and the team, were really dealing with."},
+    curious:{tag:"Understood, but not respected", text:"You asked good questions and learned a lot. But how the news reached Sam, and how you handled the hard moments, left Sam unsure you’re straight with them."},
+    neither:{tag:"Leaving the company", text:"Sam felt neither respected nor heard, and has accepted a job at another company. The decision itself isn’t what drove Sam away; the conversation about it was."}
+  }[end];
+  const meter = (name, v, color, desc)=>`<div class="meter"><b>${esc(L(name))}</b><div class="v">${v}</div><div class="bar"><i style="width:${v}%;background:${color}"></i></div><p>${esc(L(desc))}</p></div>`;
+  const W=600, H=170, pad=28, n=S.traj.length, X=i=>pad + i*(W-2*pad)/Math.max(1,n-1), Y=v=>H-pad-(v/100)*(H-2*pad);
+  const line = k=>S.traj.map((p,i)=>`${X(i).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(" ");
+  const traj = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Respect and curiosity through the conversation">
+    <polyline points="${line("r")}" fill="none" stroke="var(--m-r)" stroke-width="3" stroke-linejoin="round"/>
+    <polyline points="${line("c")}" fill="none" stroke="var(--m-c)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 5"/>
+    ${S.traj.map((p,i)=>(i===0||p.x!==S.traj[i-1].x)?`<text x="${X(i).toFixed(1)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--muted)">${esc(L(p.x))}</text>`:"").join("")}
+    <text x="${W-pad}" y="16" font-size="12" text-anchor="end" fill="var(--m-c)">${esc(L("Curiosity"))}</text><text x="${W-pad-72}" y="16" font-size="12" text-anchor="end" fill="var(--m-r)">${esc(L("Respect"))}</text></svg>`;
+  const chip = (k,n)=>n? `<span class="chip ${n>0?"up":"down"}">${esc(L(k))} ${n>0?"+":""}${n}</span>`:"";
+  const P = [
+    ["m-r","Respect","Tell them first, and own how they found out.","Before you explain anything, take responsibility for the way the news reached them."],
+    ["m-r","Respect","Give the real reason and your own position.","“Leadership decided,” “it wasn’t final” and “I was overruled” all leave Sam without a straight answer."],
+    ["m-r","Respect","Don’t promise what you don’t control.","An honest “I can’t change it, but here’s what I can do” respects people more than a promise you can’t keep."],
+    ["m-r","Respect","Let people speak for their own work.","When Sam’s project changes, Sam should be part of telling the team."],
+    ["m-c","Curiosity","Facts first when someone is angry, then ask.","Curiosity is the right instinct; timing decides whether it lands as care or avoidance."],
+    ["m-c","Curiosity","Treat the objection as information.","Ask what a pushback is based on before you defend the decision."],
+    ["m-c","Curiosity","“Fine” rarely means fine.","Ask directly and privately how the change affects them, and what the team is worried about."],
+    ["m-c","Curiosity","Ask what they would do.","The person closest to the work often has the best option. You only hear it if you ask."]
+  ];
+  app.innerHTML = `
+    <div class="ending"><div class="tag">${esc(L("How it ended"))}</div><h2>${esc(L(E.tag))}</h2><p style="margin:0">${esc(L(E.text))}</p></div>
+    <div class="meters" style="grid-template-columns:repeat(2,1fr)">
+      ${meter("Respect", S.r, "var(--m-r)", "Did Sam feel you were honest with them and valued their work?")}
+      ${meter("Curiosity", S.c, "var(--m-c)", "Did you seek to understand Sam’s view before deciding what to say?")}
+    </div>
+    <h2 style="margin-top:28px">${esc(L("What you found out"))}</h2>
+    <p class="muted">${esc(L("Sam knew three things you didn’t. Each one was available, if you asked and Sam trusted you enough to answer."))}</p>
+    <ul class="principles">${Object.keys(FACTS).map(k=>`<li style="--mc:${S.found[k]?"var(--good)":"var(--bad)"}"><small>${esc(L(S.found[k]?"Found":"Missed"))}</small><b>${esc(L(FACTS[k].label))}</b>${esc(L(FACTS[k].text))}</li>`).join("")}</ul>
+    <div class="traj" style="margin-top:22px"><b style="font-size:15px">${esc(L("Respect and curiosity through the conversation"))}</b>${traj}</div>
+    <hr>
+    <h2>${esc(L("The conversation, reply by reply"))}</h2>
+    ${S.history.map(h=>`<div class="step"><div class="d">${esc(L(h.stage))}<br><span style="color:var(--${h.move==="Respect"?"m-r":"m-c"})">${esc(L(h.move))}</span></div><div><h3>${esc(L(h.label))}</h3><p>${esc(L(h.note))}</p><div class="chips">${chip("Respect",h.eff.r)}${chip("Curiosity",h.eff.c)}</div></div></div>`).join("")}
+    <hr>
+    <h2>${esc(L("What Respect and Curiosity look like here"))}</h2>
+    <ul class="principles">${P.map(p=>`<li style="--mc:var(--${p[0]})"><small>${esc(L(p[1]))}</small><b>${esc(L(p[2]))}</b>${esc(L(p[3]))}</li>`).join("")}</ul>
+    <div class="actions"><button class="btn" id="again">${esc(L("Try the conversation again"))}</button></div>`;
+  document.getElementById("again").onclick = ()=>location.reload();
+  window.scrollTo(0,0);
+}
+function chrome(){
+  document.documentElement.lang = lang;
+  document.getElementById("wmB").textContent = L("Building Collaborative Teams");
+  document.getElementById("wmS").textContent = L("The Priority Change");
+  document.getElementById("wmP").textContent = L("Simulation");
+  document.title = L("The Priority Change") + " | " + L("Building Collaborative Teams");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true" : "false"));
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  lang = b.dataset.lang; try{ localStorage.setItem("pc-lang", lang); }catch(e){}
+  chrome();
+  if(view==="intro") return intro();
+  if(view==="finale") return finale(curEnd);
+  if(curSc){
+    const prevStage = weekEl.hidden ? null : (curSc.stage!=null ? curSc.stage : 2);
+    shell(curSc); refresh(); if(prevStage!=null) stageBar(prevStage);
+    if(pending==="choices" && view==="scene") showChoices(curSc);
+    else if(pending==="next") showNext();
+    else if(pending==="db") showDb();
+  }
+});
+chrome();
+intro();
+})();
+</script>
+</body>
+</html>
